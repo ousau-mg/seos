@@ -31,7 +31,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
   <div className="bi-mobile-scroll">
     <div className="bi-report-container">
       <iframe
-        src="https://app.powerbi.com/view?r=eyJrIjoiMmQwOWRhZWUtZmRmYS00NjJhLTkxZDQtYTQyZGJkNzcxZmFiIiwidCI6IjUzMzU2OTg2LTY4OGMtNGNiOS1hZTNhLWU4ZGJmNjkxMWE0MyJ9"
+        src="https://app.powerbi.com/view?r=eyJrIjoiMmQwOWRhZWUtZmRmYS00NjJhLTkxZDQtYTQyZGJkNzcxZmFiIiwidCI6IjUzMzU2OTg2LTY4OGMtNGNiOS1hZTNhLWU4ZGJmNjkxMWE0MyJ9&pageName=1f31c2184a0390c03010"
         title="BI Interno - OUSAU Regionais e Municípios"
         allowFullScreen
       />
@@ -180,7 +180,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
     />
     <LinkRow 
       tema="2° Relatório trimestral 2024" 
-      desc="Relatório 2º Trimestre 2025" 
+      desc="Relatório 2º Trimestre 2024" 
       url="/seos/img/2° Relatório trimestral 2024.pdf" 
     />
     <LinkRow 
