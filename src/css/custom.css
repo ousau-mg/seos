@@ -4,7 +4,6 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
 :root {
   --ifm-color-primary: #149c7f;
   --ifm-color-primary-dark: #29784c;
@@ -17,7 +16,6 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
   --ifm-color-primary: #25c2a0;
   --ifm-color-primary-dark: #21af90;
@@ -30,30 +28,26 @@
 }
 
 .heroDistance {
-  margin-top: 80px; /* Ajuste o valor conforme achar melhor */
+  margin-top: 80px;
 }
 
-/* Otimização da Barra de Busca */
 .navbar__search-input::placeholder {
   opacity: 0 !important;
 }
 
-/* Garante que o campo de busca tenha um tamanho amigável mesmo vazio */
 .navbar__search-input {
   min-width: 12rem;
 }
 
-/* Ajuste opcional: destaca a borda ao focar para o usuário saber que está digitando */
 .navbar__search-input:focus {
   border-color: var(--ifm-color-primary);
 }
 
 .footer__logo {
-  max-height: none; /* Libera o tamanho definido no docusaurus.config.js */
-  object-fit: contain; /* Garante que a imagem inteira apareça sem cortes */
+  max-height: none;
+  object-fit: contain;
 }
 
-/* Oculta itens auxiliares do menu lateral em qualquer tamanho de tela */
 .hidden {
   display: none !important;
 }
@@ -62,7 +56,6 @@
    Estilos para as Caixas de Links (LinkRow)
    ========================================================================== */
 
-/* Estilo base do link em linha */
 .link-row-item {
   display: flex;
   align-items: center;
@@ -75,29 +68,28 @@
   cursor: pointer;
 }
 
-/* Efeito de hover (modo claro) */
 .link-row-item:hover {
   background-color: var(--ifm-color-emphasis-100);
   text-decoration: none !important;
 }
 
-/* Efeito de hover para modo escuro */
 [data-theme='dark'] .link-row-item:hover {
   background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* Remove a linha inferior do último item dentro de cada bloco */
 div > .link-row-item:last-child {
   border-bottom: none !important;
 }
 
-/* Ajustes específicos para o rodapé e paginação no telemóvel */
+/* ==========================================================================
+   Ajustes específicos para o rodapé e paginação no telemóvel
+   ========================================================================== */
 @media screen and (max-width: 768px) {
   .footer {
     text-align: center;
     padding: 12px 12px 45px 12px !important;
   }
-  
+
   .footer__bottom {
     margin-top: 0 !important;
   }
@@ -106,7 +98,7 @@ div > .link-row-item:last-child {
     max-width: 48px !important;
     margin: 0 auto 6px auto !important;
   }
-  
+
   .footer__copyright {
     font-size: 0.72rem !important;
     line-height: 1.3;
@@ -114,7 +106,6 @@ div > .link-row-item:last-child {
     color: var(--ifm-footer-color);
   }
 
-  /* Deixa os botões de Anterior e Próxima mais compactos no mobile */
   .pagination-nav__link {
     padding: 8px 10px !important;
   }
@@ -130,3 +121,266 @@ div > .link-row-item:last-child {
   }
 }
 
+/* ==========================================================================
+   Botão fluido, coluna de ícones ao recolher e expansão do conteúdo (Desktop)
+   ========================================================================== */
+@media (min-width: 997px) {
+  :root {
+    --doc-sidebar-width: 245px;
+    --seos-painel-largura: 54px;
+    --seos-toc-largura: 240px;
+    --seos-toc-direita: 16px;
+    --seos-recuo-conteudo: 42px;
+    --seos-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button[class*='collapseSidebarButton'],
+  [class*='expandButton'] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .seos-btn-sidebar-fluido {
+    position: fixed;
+    top: 78px;
+    left: calc(var(--doc-sidebar-width) + 8px);
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ifm-color-emphasis-600);
+    cursor: pointer;
+    box-shadow: none;
+    transition:
+      top 0.22s var(--seos-ease),
+      left 0.22s var(--seos-ease),
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .seos-btn-sidebar-fluido:hover,
+  .seos-btn-sidebar-fluido:focus-visible {
+    background: var(--ifm-color-emphasis-100);
+    border-color: var(--ifm-color-emphasis-200);
+    color: var(--ifm-color-primary);
+    outline: none;
+  }
+
+  .seos-btn-sidebar-fluido.is-recolhida {
+    top: 72px;
+    left: calc((var(--seos-painel-largura) - 26px) / 2);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Faixa limpa à esquerda do breadcrumb para o botão passar sem encostar */
+  html:not(.seos-sidebar-recolhida) nav[aria-label='Breadcrumbs'],
+  html:not(.seos-sidebar-recolhida) nav[aria-label='breadcrumbs'],
+  html:not(.seos-sidebar-recolhida) .breadcrumbs {
+    padding-left: 48px !important;
+    transition: padding-left 0.22s var(--seos-ease);
+  }
+
+  /* Menu mais enxuto e respiro extra em resoluções menores */
+  @media (max-width: 1440px) {
+    :root {
+      --doc-sidebar-width: 195px;
+    }
+
+    aside[class*='docSidebarContainer'] {
+      width: var(--doc-sidebar-width) !important;
+      max-width: var(--doc-sidebar-width) !important;
+    }
+
+    .seos-btn-sidebar-fluido:not(.is-recolhida) {
+      left: calc(var(--doc-sidebar-width) + 6px);
+    }
+
+    html:not(.seos-sidebar-recolhida) nav[aria-label='Breadcrumbs'],
+    html:not(.seos-sidebar-recolhida) nav[aria-label='breadcrumbs'],
+    html:not(.seos-sidebar-recolhida) .breadcrumbs {
+      padding-left: 54px !important;
+    }
+  }
+
+  .seos-painel-recolhido {
+    position: fixed;
+    top: var(--ifm-navbar-height, 60px);
+    left: 0;
+    bottom: 0;
+    width: var(--seos-painel-largura);
+    z-index: 80;
+    background: var(--ifm-background-surface-color);
+    border-right: 1px solid var(--ifm-color-emphasis-200);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: seos-fade-in 0.18s var(--seos-ease);
+  }
+
+  @keyframes seos-fade-in {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  footer.footer {
+    position: relative;
+    z-index: 90;
+  }
+
+  .seos-lista-icones-recolhido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 50px 0 16px 0;
+    width: 100%;
+  }
+
+  .seos-item-icone-recolhido {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: var(--ifm-color-emphasis-800);
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .seos-item-icone-recolhido:hover {
+    background: var(--ifm-color-emphasis-200);
+    color: var(--ifm-color-primary);
+  }
+
+  .seos-icone-mount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+  }
+
+  /* Índice da direita limpo, sem scroll interno e com linha vertical à esquerda */
+  div[class*='tableOfContents'] {
+    text-align: left;
+    overflow-x: visible !important;
+  }
+
+  div[class*='tableOfContents'] > ul {
+    list-style: none;
+    padding-left: 12px;
+    margin-left: 0;
+    border-left: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  div[class*='tableOfContents'] ul ul {
+    list-style: none;
+    padding-left: 14px;
+    border-left: none;
+  }
+
+  div[class*='tableOfContents'] a {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  /* ------------------------------------------------------------------------
+     Transição direta (evita recalcular múltiplos layouts pesados durante o movimento)
+     ------------------------------------------------------------------------ */
+  [class*='docMainContainer'],
+  .theme-doc-main-container {
+    margin-left: 0;
+    transition: margin-left 0.2s var(--seos-ease);
+  }
+
+  /* ------------------------------------------------------------------------
+     Expansão real da coluna de conteúdo quando recolhido
+     ------------------------------------------------------------------------ */
+  html.seos-sidebar-recolhida [class*='docMainContainer'],
+  html.seos-sidebar-recolhida .theme-doc-main-container {
+    margin-left: var(--seos-painel-largura) !important;
+    width: calc(100% - var(--seos-painel-largura)) !important;
+    max-width: none !important;
+    flex: none !important;
+    padding: 0 !important;
+  }
+
+  html.seos-sidebar-recolhida [class*='docMainContainer'] .container {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 1rem 0 calc(1.25rem + var(--seos-recuo-conteudo)) !important;
+  }
+
+  /* evita a barra de rolagem horizontal ao recolher */
+  html.seos-sidebar-recolhida body {
+    overflow-x: clip;
+  }
+
+  html.seos-sidebar-recolhida [class*='docMainContainer'] .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  /* coluna do conteúdo: ocupa tudo, deixando espaço para o índice fixo */
+  html.seos-sidebar-recolhida [class*='docItemCol'] {
+    flex: 1 1 0 !important;
+    max-width: 1800px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    margin-right: calc(var(--seos-toc-largura) + var(--seos-toc-direita) + 16px) !important;
+  }
+
+  html.seos-sidebar-recolhida [class*='docItemContainer'] {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* coluna original do índice: zera o espaço (o índice vira fixed) */
+  html.seos-sidebar-recolhida [class*='docMainContainer'] .row > .col.col--3 {
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  /* índice alinhado à direita, na mesma régua do sol e da busca da navbar */
+  html.seos-sidebar-recolhida .theme-doc-toc-desktop {
+    position: fixed !important;
+    top: calc(var(--ifm-navbar-height, 60px) + 16px);
+    right: var(--seos-toc-direita);
+    width: var(--seos-toc-largura);
+    max-height: calc(100vh - var(--ifm-navbar-height, 60px) - 32px);
+    overflow-y: auto;
+    z-index: 70;
+  }
+}
+
+@media (max-width: 996px) {
+  .seos-btn-sidebar-fluido,
+  .seos-painel-recolhido {
+    display: none !important;
+  }
+}

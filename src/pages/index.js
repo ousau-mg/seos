@@ -78,7 +78,7 @@ export default function Home() {
                     lineHeight: '1.6',
                     color: 'var(--ifm-color-content-secondary)',
                     marginBottom: '0.9rem',
-                    textAlign: 'justify',
+                    textAlign: 'left justify',
                   }}
                 >
                   Portal de apoio técnico e formação para o Sistema Estadual de Ouvidorias de Saúde do SUS/MG. Selecione uma das áreas abaixo para acessar manuais, trilhas de aprendizagem, respostas padrão, painéis gerenciais e canais de atendimento.
