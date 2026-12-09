@@ -26,9 +26,19 @@ const ATALHOS_SECOES = [
     link: '/seos/docs/Guia_Respostas',
   },
   {
+    titulo:"Lista de Ouvidorias",
+    icone:"mdi:format-list-bulleted",
+    link:"/seos/docs/Lista_Ouvidorias",
+  },
+  {
     titulo: 'Painéis e relatórios',
     icone: 'arcticons:microsoft-power-bi',
     link: '/seos/docs/SEOS/Paineis#secao-bi',
+  },
+  {
+    titulo:"Agenda",
+    icone:"mdi:calendar-month-outline",
+    link:"/seos/docs/Agenda",
   },
   {
     titulo: 'Canais e sistemas',
