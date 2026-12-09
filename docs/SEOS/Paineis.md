@@ -9,7 +9,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
 
 # Paineis e relatórios
 
-## BI {#secao-bi}
+## Situação das manifestações do SEOS/MG {#secao-bi}
 
 <section className="bi-section">
 
@@ -56,14 +56,16 @@ import StatusNotice from '@site/src/components/StatusNotice';
     display: none;
   }
 
-  /* CONTAINER DESKTOP */
+  /* CONTAINER DESKTOP: altura maior sem cortar a barra inferior do Power BI */
   .bi-mobile-scroll {
     width: 100%;
-    height: 550px;
+    height: 680px;
+    min-height: 550px;
     overflow: hidden;
     border: 1px solid var(--ifm-color-emphasis-300);
     border-radius: 8px;
     background: #fff;
+    transition: height 0.22s ease;
   }
 
   .bi-report-container {
@@ -94,6 +96,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
 
     .bi-mobile-scroll {
       height: 600px;
+      min-height: 600px;
       overflow-x: auto;
       overflow-y: auto;
       overscroll-behavior: contain;

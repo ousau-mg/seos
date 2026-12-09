@@ -20,8 +20,9 @@ const config = {
     defaultLocale: 'pt-BR',
     locales: ['pt-BR'],
   },
- // Carrega o Tally em todas as páginas do site
-    scripts: [
+
+  // Carrega o Tally em todas as páginas do site
+  scripts: [
     {
       src: 'https://tally.so/widgets/embed.js',
       async: true,
@@ -69,30 +70,36 @@ const config = {
       colorMode: {
         respectPrefersColorScheme: true,
       },
+      docs: {
+        sidebar: {
+          hideable: true,
+          autoCollapseCategories: false,
+        },
+      },
       navbar: {
         logo: {
           alt: 'My Site Logo',
           src: 'img/LogoOge.png',
         },
-              items: [
-      {
-        to: '/',
-        label: 'Início',
-        position: 'left',
-        exact: true,
-      },
-      {
-      type: 'doc',
-      docId: 'SEOS/Normas_Diretrizes',
-      position: 'left',
-      label: 'Base de Conhecimento',
-       },
-      {
-        to: '/Trilhas',
-        label: 'Trilhas de aprendizagem',
-        position: 'left',
-      },
-    ],
+        items: [
+          {
+            to: '/',
+            label: 'Início',
+            position: 'left',
+            exact: true,
+          },
+          {
+            type: 'doc',
+            docId: 'SEOS/Normas_Diretrizes',
+            position: 'left',
+            label: 'Base de Conhecimento',
+          },
+          {
+            to: '/Trilhas',
+            label: 'Trilhas de aprendizagem',
+            position: 'left',
+          },
+        ],
       },
       footer: {
         style: 'dark',
@@ -102,7 +109,6 @@ const config = {
           href: 'https://www.ouvidoriageral.mg.gov.br/',
           width: 100,
         },
-        
         copyright: `Copyright © ${new Date().getFullYear()} SEOS. Built with Docusaurus.`,
       },
       prism: {

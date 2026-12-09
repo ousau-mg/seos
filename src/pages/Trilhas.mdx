@@ -12,6 +12,7 @@ export function TrilhasEmbed() {
   const containerRef = useRef(null);
   const iframeRef = useRef(null);
   const homeUrl = useBaseUrl('/');
+  const trilhasHtmlUrl = useBaseUrl('/trilhas.html');
   const [mostrarOverlay, setMostrarOverlay] = useState(false);
 
   useEffect(() => {
@@ -116,7 +117,7 @@ export function TrilhasEmbed() {
 
         <iframe
           ref={iframeRef}
-          src="/seos/trilhas.html"
+          src={trilhasHtmlUrl}
           title="Trilhas de Capacitação"
           style={{ pointerEvents: mostrarOverlay ? 'none' : 'auto' }}
         />

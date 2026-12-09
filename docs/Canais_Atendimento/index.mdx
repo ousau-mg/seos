@@ -6,26 +6,28 @@ import { LinkRow } from '@site/src/components/tabela';
 import InfoCard from '@site/src/components/InfoCard';
 import Heading from '@theme/Heading';
 
-# Canais de Atendimento
+# Canais e sistemas
 
 <section>
   <Heading as="h3" style={{ textAlign: 'center', marginBottom: '1.5rem' }}></Heading>
   
   <style>{`
+    .canais-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      align-items: stretch;
+    }
+
     @media screen and (max-width: 768px) {
       .canais-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
       }
     }
   `}</style>
 
-  <div className="canais-grid" style={{
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: '15px',
-    alignItems: 'stretch',
-  }}>
+  <div className="canais-grid">
 
     <InfoCard
       iconName="boxicons:phone-ring"
@@ -44,14 +46,28 @@ import Heading from '@theme/Heading';
     <InfoCard
       iconName="dashicons:admin-site"
       title="Formulário Web"
-      description="Sistema online para registro de manifestações do SUS."
+      description="Canal online para registro de manifestações do SUS."
       link="https://ouvidor.saude.gov.br/public/form-web/registrar"
       linkText="Acessar"
     />
     <InfoCard
-      iconName="energy-icons:smartphone-20-bold"
+      iconName="mdi:monitor-dashboard"
+      title="SCPA"
+      description="Acesso ao sistema SCPA do Ministério da Saúde."
+      link="https://scpa.saude.gov.br/"
+      linkText="Acessar"
+    />
+    <InfoCard
+      iconName="mdi:clipboard-pulse-outline"
+      title="OuvidorSUS"
+      description="Sistema oficial para registro e acompanhamento de manifestações do SUS."
+      link="https://ouvidor.saude.gov.br/"
+      linkText="Acessar"
+    />
+    <InfoCard
+      iconName="mdi:cellphone-check"
       title="MG APP OUVIDORIA"
-      description="Aplicativo oficial para registro de manifestações."
+      description="Aplicativo oficial para registro de manifestações em Minas Gerais."
       link="https://www.ouvidoriageral.mg.gov.br/mg-app-download"
       linkText="Acessar"
     />
