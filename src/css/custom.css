@@ -130,8 +130,8 @@ div > .link-row-item:last-child {
     --seos-painel-largura: 54px;
     --seos-toc-largura: 240px;
     --seos-toc-direita: 16px;
-    --seos-recuo-conteudo: 42px;
-    --seos-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --seos-recuo-conteudo: 40px;
+    --seos-ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   button[class*='collapseSidebarButton'],
@@ -155,36 +155,43 @@ div > .link-row-item:last-child {
     height: 26px;
     padding: 0;
     border-radius: 6px;
-    border: 1px solid transparent;
-    background: transparent;
+    border: 1px solid var(--ifm-color-emphasis-200);
+    background: color-mix(in srgb, var(--ifm-background-surface-color) 86%, transparent);
     color: var(--ifm-color-emphasis-600);
     cursor: pointer;
     box-shadow: none;
     transition:
       top 0.22s var(--seos-ease),
       left 0.22s var(--seos-ease),
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease;
+      width 0.22s var(--seos-ease),
+      height 0.22s var(--seos-ease),
+      background-color 0.14s ease,
+      color 0.14s ease,
+      border-color 0.14s ease,
+      opacity 0.14s ease;
   }
 
   .seos-btn-sidebar-fluido:hover,
   .seos-btn-sidebar-fluido:focus-visible {
     background: var(--ifm-color-emphasis-100);
-    border-color: var(--ifm-color-emphasis-200);
+    border-color: var(--ifm-color-emphasis-300);
     color: var(--ifm-color-primary);
     outline: none;
   }
 
+  /* Mesmo tamanho e centro exato dos ícones logo abaixo (30px em painel de 54px) */
   .seos-btn-sidebar-fluido.is-recolhida {
     top: 72px;
-    left: calc((var(--seos-painel-largura) - 26px) / 2);
+    left: calc((var(--seos-painel-largura) - 34px) / 2);
+    width: 30px;
+    height: 34px;
+    border-radius: 8px;
     background: transparent;
     border-color: transparent;
     box-shadow: none;
   }
 
-  /* Faixa limpa à esquerda do breadcrumb para o botão passar sem encostar */
+  /* Respiro padrão entre o botão e a casinha/conteúdo */
   html:not(.seos-sidebar-recolhida) nav[aria-label='Breadcrumbs'],
   html:not(.seos-sidebar-recolhida) nav[aria-label='breadcrumbs'],
   html:not(.seos-sidebar-recolhida) .breadcrumbs {
@@ -192,7 +199,7 @@ div > .link-row-item:last-child {
     transition: padding-left 0.22s var(--seos-ease);
   }
 
-  /* Menu mais enxuto e respiro extra em resoluções menores */
+  /* Menu mais enxuto e mais respiro em resoluções menores */
   @media (max-width: 1440px) {
     :root {
       --doc-sidebar-width: 195px;
@@ -226,7 +233,7 @@ div > .link-row-item:last-child {
     display: flex;
     flex-direction: column;
     align-items: center;
-    animation: seos-fade-in 0.18s var(--seos-ease);
+    animation: seos-fade-in 0.16s var(--seos-ease);
   }
 
   @keyframes seos-fade-in {
@@ -263,7 +270,7 @@ div > .link-row-item:last-child {
     border-radius: 8px;
     color: var(--ifm-color-emphasis-800);
     text-decoration: none !important;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
   }
 
   .seos-item-icone-recolhido:hover {
@@ -303,12 +310,55 @@ div > .link-row-item:last-child {
   }
 
   /* ------------------------------------------------------------------------
-     Transição direta (evita recalcular múltiplos layouts pesados durante o movimento)
+     Índice da direita SEMPRE fixo na mesma posição (menu aberto ou fechado)
+     ------------------------------------------------------------------------ */
+  [class*='docMainContainer'] .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  [class*='docItemCol'] {
+    flex: 1 1 0 !important;
+    max-width: 1800px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin-right: calc(var(--seos-toc-largura) + var(--seos-toc-direita) + 16px) !important;
+  }
+
+  [class*='docItemContainer'] {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* Zera a coluna original do índice (ele fica sempre fixed à direita) */
+  [class*='docMainContainer'] .row > .col.col--3 {
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  /* Índice alinhado à direita, na mesma régua do sol e da busca da navbar */
+  .theme-doc-toc-desktop {
+    position: fixed !important;
+    top: calc(var(--ifm-navbar-height, 60px) + 16px);
+    right: var(--seos-toc-direita);
+    width: var(--seos-toc-largura);
+    max-height: calc(100vh - var(--ifm-navbar-height, 60px) - 32px);
+    overflow-y: auto;
+    z-index: 70;
+  }
+
+  /* ------------------------------------------------------------------------
+     Transição leve ao abrir/fechar o menu
      ------------------------------------------------------------------------ */
   [class*='docMainContainer'],
   .theme-doc-main-container {
     margin-left: 0;
-    transition: margin-left 0.2s var(--seos-ease);
+    transition: margin-left 0.22s var(--seos-ease);
   }
 
   /* ------------------------------------------------------------------------
@@ -333,48 +383,6 @@ div > .link-row-item:last-child {
   /* evita a barra de rolagem horizontal ao recolher */
   html.seos-sidebar-recolhida body {
     overflow-x: clip;
-  }
-
-  html.seos-sidebar-recolhida [class*='docMainContainer'] .row {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    margin: 0 !important;
-    max-width: none !important;
-  }
-
-  /* coluna do conteúdo: ocupa tudo, deixando espaço para o índice fixo */
-  html.seos-sidebar-recolhida [class*='docItemCol'] {
-    flex: 1 1 0 !important;
-    max-width: 1800px !important;
-    width: auto !important;
-    min-width: 0 !important;
-    padding-left: 0 !important;
-    margin-right: calc(var(--seos-toc-largura) + var(--seos-toc-direita) + 16px) !important;
-  }
-
-  html.seos-sidebar-recolhida [class*='docItemContainer'] {
-    max-width: none !important;
-    margin: 0 !important;
-  }
-
-  /* coluna original do índice: zera o espaço (o índice vira fixed) */
-  html.seos-sidebar-recolhida [class*='docMainContainer'] .row > .col.col--3 {
-    flex: 0 0 0 !important;
-    width: 0 !important;
-    max-width: 0 !important;
-    padding: 0 !important;
-    overflow: visible;
-  }
-
-  /* índice alinhado à direita, na mesma régua do sol e da busca da navbar */
-  html.seos-sidebar-recolhida .theme-doc-toc-desktop {
-    position: fixed !important;
-    top: calc(var(--ifm-navbar-height, 60px) + 16px);
-    right: var(--seos-toc-direita);
-    width: var(--seos-toc-largura);
-    max-height: calc(100vh - var(--ifm-navbar-height, 60px) - 32px);
-    overflow-y: auto;
-    z-index: 70;
   }
 }
 

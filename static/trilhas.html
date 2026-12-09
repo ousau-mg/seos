@@ -150,6 +150,38 @@ tr:last-child td{border-bottom:0}
 .todo p{font-size:.9rem;color:var(--muted)}
 .todo .for{font-size:.8rem}
 
+.bib-jump{
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--accent-soft);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+  font-size:.9rem;
+}
+.bib-jump p{
+  max-width:60ch;
+  color:var(--ink);
+  margin:0;
+}
+.bib-jump-link{
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+  padding:7px 12px;
+  border-radius:6px;
+  background:var(--accent);
+  color:#ffffff;
+}
+.bib-jump-link:hover{
+  opacity:.92;
+  text-decoration:underline;
+}
+
 /* alertas */
 .alerts{display:grid;gap:12px}
 .alert{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--adapt);border-radius:8px;padding:14px 16px;font-size:.93rem}
@@ -200,6 +232,18 @@ footer ul{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}
         <span class="chip s-adapt">Adaptar ou atualizar</span>
         <span class="chip s-todo">A produzir</span>
         <span class="chip s-conf">A confirmar</span>
+      </div>
+      <div class="bib-jump" role="note">
+        <p>
+          <strong>Acesso rápido:</strong> se preferir consultar, filtrar ou conferir a situação de todos os materiais mapeados sem percorrer módulo por módulo, vá direto para a seção de materiais.
+        </p>
+        <a
+          href="#biblioteca"
+          class="bib-jump-link"
+          onclick="return irParaBiblioteca(event)"
+        >
+          Ir para a Biblioteca de materiais ↓
+        </a>
       </div>
     </div>
     <div class="facts" aria-label="Resumo das trilhas">
@@ -540,6 +584,34 @@ document.getElementById("todo").innerHTML = Object.entries(M).filter(([,x])=>x.p
     for (const [k,tr] of Object.entries(TRAILS)) for (const md of tr.mods) if(md.m.includes(id) && !where.includes(md.n)) where.push(md.n);
     return `<div class="todo p${x.pr}"><span class="pr" style="color:${x.pr===1?"var(--todo)":x.pr===2?"var(--adapt)":"var(--conf)"}">${PR[x.pr]}</span><h3>${x.t}</h3><p>${x.d}</p><span class="for">Módulos: <b>${where.join(", ")||"transversal"}</b></span></div>`;
   }).join("");
+  function irParaBiblioteca(event) {
+  const destinoLocal = document.getElementById('biblioteca');
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const alvoPai = window.parent.document.getElementById('biblioteca');
+      if (alvoPai) {
+        if (event) event.preventDefault();
+        alvoPai.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return false;
+      }
+    }
+  } catch (e) {
+    // Fallback local quando o iframe está em contexto restrito
+  }
+
+  if (destinoLocal) {
+    if (event) event.preventDefault();
+    destinoLocal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return false;
+  }
+  return true;
+}
+
+window.addEventListener('message', (event) => {
+  if (event && event.data && event.data.type === 'scrollToBiblioteca') {
+    irParaBiblioteca();
+  }
+});
 </script>
 </body>
 </html>

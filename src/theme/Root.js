@@ -11,7 +11,7 @@ const ATALHOS_SECOES = [
     link: '/seos/docs/SEOS/cartilhas',
   },
   {
-    titulo: 'Material de apoio',
+    titulo: 'Normas e diretrizes',
     icone: 'akar-icons:book',
     link: '/seos/docs/SEOS/Normas_Diretrizes',
   },
@@ -31,7 +31,7 @@ const ATALHOS_SECOES = [
     link: '/seos/docs/SEOS/Paineis#secao-bi',
   },
   {
-    titulo: 'Canais de Atendimento',
+    titulo: 'Canais e sistemas',
     icone: 'cuida:headset-outline',
     link: '/seos/docs/Canais_Atendimento',
   },

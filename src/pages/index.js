@@ -38,8 +38,8 @@ function HomepageHeader() {
 
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
-  const videoUrl = useBaseUrl('/img/tipificacao.mp4');
-  const posterUrl = useBaseUrl('/img/Tipificacao.png');
+  const videoUrl = useBaseUrl('/img/SEOS-MG.mp4');
+  const posterUrl = useBaseUrl('/img/SEOS2.png');
 
   return (
     <Layout
@@ -53,51 +53,65 @@ export default function Home() {
           {/* SEÇÃO PRINCIPAL: TEXTO À ESQUERDA + VÍDEO À DIREITA */}
           <section
             className="home-hero-section"
-            style={{ marginBottom: '3rem', marginTop: '1rem' }}
+            style={{ marginBottom: '2.5rem', marginTop: '0.75rem' }}
           >
-            <div className="row" style={{ alignItems: 'center' }}>
+            <div className="row" style={{ alignItems: 'flex-start' }}>
               {/* Coluna do Texto */}
               <div
                 className="col col--6 home-text-col"
-                style={{ paddingRight: '1.5rem', marginBottom: '1.5rem' }}
+                style={{ paddingRight: '2rem', marginBottom: '1.25rem' }}
               >
                 <Heading
                   as="h2"
                   style={{
                     fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)',
                     lineHeight: '1.25',
-                    marginBottom: '0.85rem',
+                    marginBottom: '3.0rem', // <-- TESTE AQUI para descer o texto após o título
                     textAlign: 'left',
                   }}
                 >
                   Apoio Técnico e Formação em Ouvidoria
                 </Heading>
+
                 <p
                   style={{
-                    fontSize: 'clamp(0.95rem, 2vw, 1.1rem)',
+                    fontSize: 'clamp(0.92rem, 1.6vw, 1rem)',
+                    lineHeight: '1.65',
+                    color: 'var(--ifm-color-content-secondary)',
+                    marginBottom: '1.25rem', // <-- TESTE AQUI para afastar o parágrafo final
+                    textAlign: 'justify',
+                  }}
+                >
+                  O Sistema Estadual de Ouvidorias de Saúde do SUS/MG (SEOS/MG) foi criado em 2017. Seu objetivo é organizar em rede as ouvidorias do SUS em Minas Gerais. A coordenação fica com a Ouvidoria de Saúde da Ouvidoria-Geral do Estado (OGE/MG). O sistema reúne as ouvidorias regionais, municipais e institucionais e as dos prestadores de serviço do SUS, cada uma ligada aos seus pontos de resposta. Ele também funciona de maneira articulada com a Ouvidoria-Geral do SUS, do Ministério da Saúde. Todas as ouvidorias do SEOS/MG devem utilizar o sistema OuvidorSUS para registrar, encaminhar e acompanhar as manifestações dos cidadãos. Assim, esses dados viram informação para a gestão da saúde.
+                </p>
+
+                <p
+                  style={{
+                    fontSize: 'clamp(0.92rem, 1.6vw, 1rem)',
                     lineHeight: '1.6',
                     color: 'var(--ifm-color-content-secondary)',
-                    marginBottom: '0.9rem',
-                    textAlign: 'left justify',
-                  }}
-                >
-                  Portal de apoio técnico e formação para o Sistema Estadual de Ouvidorias de Saúde do SUS/MG. Selecione uma das áreas abaixo para acessar manuais, trilhas de aprendizagem, respostas padrão, painéis gerenciais e canais de atendimento.
-                </p>
-                <p
-                  style={{
-                    fontSize: 'clamp(0.88rem, 1.8vw, 0.95rem)',
-                    lineHeight: '1.5',
-                    color: 'var(--ifm-color-emphasis-700)',
-                    textAlign: 'left',
                     marginBottom: 0,
+                    textAlign: 'justify',
                   }}
                 >
-                  <strong>Tipificação de manifestações:</strong> Assista ao vídeo para conferir um panorama geral sobre como classificar corretamente cada tipo de manifestação.
+                  Este portal reúne apoio técnico e formação para quem trabalha no SEOS/MG. Selecione uma das áreas abaixo para começar.
                 </p>
               </div>
 
-              {/* Coluna do Vídeo */}
-              <div className="col col--6">
+              {/* Coluna do Vídeo alinhada ao topo do título */}
+              <div className="col col--6" style={{ marginBottom: '1.25rem' }}>
+                <p
+                  style={{
+                    fontSize: 'clamp(0.92rem, 1.6vw, 1rem)',
+                    lineHeight: '1.25',
+                    color: 'var(--ifm-color-emphasis-700)',
+                    textAlign: 'left',
+                    marginTop: 5,
+                    marginBottom: '0.85rem',
+                  }}
+                >
+                  <strong>Conheça o SEOS/MG:</strong> assista ao vídeo e veja, em um minuto, como o sistema está organizado.
+                </p>
                 <VideoPlayer url={videoUrl} poster={posterUrl} isLocal={true} />
               </div>
             </div>
@@ -108,65 +122,95 @@ export default function Home() {
             className="home-cards-section"
             style={{
               marginBottom: '3rem',
-              paddingTop: '2rem',
+              paddingTop: '1.75rem',
               borderTop: '1px solid var(--ifm-color-emphasis-200)',
             }}
           >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-                gap: '12px',
-                alignItems: 'stretch',
-              }}
-            >
+            <div className="home-cards-grid">
               <InfoCard
                 iconName="mdi:map-add"
                 title="Criando uma Ouvidoria"
-                description="Cartilhas, Guias e Manuais, Adesão e inclusão; operação e tutoriais"
+                description="Materiais de apoio para implementar uma ouvidoria."
                 link="/seos/docs/SEOS/cartilhas"
                 linkText="Acessar"
               />
               <InfoCard
                 iconName="akar-icons:book"
-                title="Material de apoio"
-                description="Base legal, contexto, documentos, legislação, paineis e relatórios"
+                title="Normas e diretrizes"
+                description="Base legal, contexto, documentos e legislação do SEOS/MG."
                 link="/seos/docs/SEOS/Normas_Diretrizes"
                 linkText="Acessar"
               />
-            
               <InfoCard
                 iconName="pinhead:treasure-map"
                 title="Trilhas de aprendizagem"
-                description="Capacitações para atuação nas ouvidorias do SUS."
+                description="Percursos formativos para quem atua no SEOS/MG."
                 link="/seos/Trilhas"
                 linkText="Acessar"
               />
               <InfoCard
                 iconName="andrsrxn:file-paper-clip"
                 title="Respostas padrão"
-                description="Guia com as principais respostas padrão"
+                description="Guia com modelos das principais respostas padrão."
                 link="/seos/docs/Guia_Respostas"
+                linkText="Acessar"
+              />
+              <InfoCard
+                iconName="mdi:format-list-bulleted"
+                title="Lista de Ouvidorias"
+                description="Situação das ouvidorias e pontos de resposta do SEOS/MG."
+                link="/seos/docs/Lista_Ouvidorias"
                 linkText="Acessar"
               />
               <InfoCard
                 iconName="arcticons:microsoft-power-bi"
                 title="Painéis e relatórios"
-                description="Status de manifestações de ouvidorias de saúde"
+                description="Situação das manifestações do SEOS/MG."
                 link="/seos/docs/SEOS/Paineis#secao-bi"
                 linkText="Acessar"
               />
               <InfoCard
+                iconName="mdi:calendar-month-outline"
+                title="Agenda"
+                description="Sensibilização, capacitações, reuniões e apresentações do SEOS/MG."
+                link="/seos/docs/Agenda"
+                linkText="Acessar"
+              />
+              <InfoCard
                 iconName="cuida:headset-outline"
-                title="Canais de Atendimento"
-                description="Principais canais de atendimento da SEOS"
+                title="Canais e sistemas"
+                description="Sistemas oficiais e canais de atendimento do SEOS/MG."
                 link="/seos/docs/Canais_Atendimento"
                 linkText="Acessar"
               />
             </div>
 
             <style>{`
-              @media screen and (max-width: 768px) {
+              .home-cards-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
+                align-items: stretch;
+              }
+
+              .home-cards-grid > * {
+                min-width: 0;
+                max-width: 100%;
+              }
+
+              @media screen and (max-width: 996px) {
+                .home-cards-grid {
+                  grid-template-columns: repeat(2, minmax(0, 1fr));
+                  gap: 12px;
+                }
+              }
+
+              @media screen and (max-width: 576px) {
+                .home-cards-grid {
+                  grid-template-columns: 1fr;
+                  gap: 10px;
+                }
+
                 .home-hero-section {
                   margin-bottom: 1rem !important;
                   margin-top: 0.25rem !important;

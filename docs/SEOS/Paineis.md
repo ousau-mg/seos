@@ -9,7 +9,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
 
 # Paineis e relatórios
 
-## BI {#secao-bi}
+## Situação das manifestações do SEOS/MG {#secao-bi}
 
 <section className="bi-section">
 
