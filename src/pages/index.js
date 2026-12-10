@@ -66,7 +66,7 @@ export default function Home() {
                   style={{
                     fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)',
                     lineHeight: '1.25',
-                    marginBottom: '3.0rem', // <-- TESTE AQUI para descer o texto após o título
+                    marginBottom: '3.0rem',
                     textAlign: 'left',
                   }}
                 >
@@ -78,7 +78,7 @@ export default function Home() {
                     fontSize: 'clamp(0.92rem, 1.6vw, 1rem)',
                     lineHeight: '1.65',
                     color: 'var(--ifm-color-content-secondary)',
-                    marginBottom: '1.25rem', // <-- TESTE AQUI para afastar o parágrafo final
+                    marginBottom: '1.25rem',
                     textAlign: 'justify',
                   }}
                 >
@@ -205,10 +205,9 @@ export default function Home() {
                 }
               }
 
-              @media screen and (max-width: 576px) {
-                .home-cards-grid {
-                  grid-template-columns: 1fr;
-                  gap: 10px;
+              @media screen and (max-width: 768px) {
+                .hero.hero--primary {
+                  padding: 1rem 0.75rem !important;
                 }
 
                 .home-hero-section {
@@ -217,7 +216,20 @@ export default function Home() {
                 }
 
                 .home-text-col {
-                  padding-right: 0 !important;
+                  padding-right: 12px !important;
+                  padding-left: 12px !important;
+                  margin-bottom: 1rem !important;
+                }
+
+                .home-text-col h2 {
+                  margin-bottom: 0.75rem !important;
+                  font-size: 1.35rem !important;
+                }
+
+                .home-text-col p {
+                  text-align: left !important;
+                  font-size: 0.9rem !important;
+                  line-height: 1.5 !important;
                 }
 
                 .home-video-player {
@@ -225,8 +237,46 @@ export default function Home() {
                 }
 
                 .home-cards-section {
-                  padding-top: 1.25rem !important;
+                  padding-top: 1.1rem !important;
                   margin-bottom: 2rem !important;
+                }
+
+                .home-cards-grid {
+                  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                  gap: 8px !important;
+                }
+
+                .home-cards-grid > * {
+                  padding: 12px 10px !important;
+                  border-radius: 8px !important;
+                }
+
+                .home-cards-grid h2,
+                .home-cards-grid h3,
+                .home-cards-grid h4,
+                .home-cards-grid [class*='title'] {
+                  font-size: 0.88rem !important;
+                  line-height: 1.25 !important;
+                  margin-bottom: 0.35rem !important;
+                }
+
+                .home-cards-grid p,
+                .home-cards-grid [class*='description'] {
+                  font-size: 0.76rem !important;
+                  line-height: 1.35 !important;
+                  margin-bottom: 0.6rem !important;
+                }
+
+                .home-cards-grid a,
+                .home-cards-grid button {
+                  padding: 0.35rem 0.75rem !important;
+                  font-size: 0.8rem !important;
+                }
+              }
+
+              @media screen and (max-width: 360px) {
+                .home-cards-grid {
+                  grid-template-columns: 1fr !important;
                 }
               }
             `}</style>
