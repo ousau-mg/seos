@@ -16,11 +16,6 @@ const ATALHOS_SECOES = [
     link: '/seos/docs/SEOS/Normas_Diretrizes',
   },
   {
-    titulo: 'Trilhas de aprendizagem',
-    icone: 'pinhead:treasure-map',
-    link: '/seos/Trilhas',
-  },
-  {
     titulo: 'Respostas padrão',
     icone: 'andrsrxn:file-paper-clip',
     link: '/seos/docs/Guia_Respostas',
