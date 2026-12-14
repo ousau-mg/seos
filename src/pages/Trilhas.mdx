@@ -1,0 +1,163 @@
+﻿---
+title: Trilhas de aprendizagem
+hide_table_of_contents: true
+wrapperClassName: pagina-trilhas
+---
+
+import React, { useEffect, useRef, useState } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import StatusNotice from '@site/src/components/StatusNotice';
+
+export function TrilhasEmbed() {
+  const containerRef = useRef(null);
+  const iframeRef = useRef(null);
+  const homeUrl = useBaseUrl('/');
+  const trilhasHtmlUrl = useBaseUrl('/trilhas_conteudo/');
+  const [mostrarOverlay, setMostrarOverlay] = useState(false);
+
+  useEffect(() => {
+    if (sessionStorage.getItem('seos_trilhas_aviso') !== 'true') {
+      setMostrarOverlay(true);
+    }
+  }, []);
+
+  const ajustarEscala = () => {
+    if (!containerRef.current || !iframeRef.current) return;
+    const larguraDisponivel = containerRef.current.offsetWidth;
+
+    if (window.innerWidth <= 768) {
+      const escala = larguraDisponivel / 1200;
+      iframeRef.current.style.transform = `scale(${escala})`;
+      iframeRef.current.style.transformOrigin = 'top left';
+
+      let alturaReal = 3000;
+      try {
+        const doc =
+          iframeRef.current.contentDocument ||
+          iframeRef.current.contentWindow?.document;
+        if (doc) {
+          const h = Math.max(
+            doc.documentElement?.scrollHeight || 0,
+            doc.body?.scrollHeight || 0
+          );
+          if (h > 200) {
+            alturaReal = h;
+            iframeRef.current.style.height = `${h}px`;
+          }
+        }
+      } catch (e) {
+        // fallback caso o navegador bloqueie leitura temporária antes do load
+      }
+
+      containerRef.current.style.height = `${Math.ceil(alturaReal * escala)}px`;
+    } else {
+      iframeRef.current.style.transform = 'none';
+      iframeRef.current.style.height = '1400px';
+      containerRef.current.style.height = '1400px';
+    }
+  };
+
+  useEffect(() => {
+    const iframeEl = iframeRef.current;
+    ajustarEscala();
+
+    const rafId = requestAnimationFrame(ajustarEscala);
+    const timer = setTimeout(ajustarEscala, 350);
+
+    window.addEventListener('resize', ajustarEscala);
+    if (iframeEl) {
+      iframeEl.addEventListener('load', ajustarEscala);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timer);
+      window.removeEventListener('resize', ajustarEscala);
+      if (iframeEl) {
+        iframeEl.removeEventListener('load', ajustarEscala);
+      }
+    };
+  }, [mostrarOverlay]);
+
+  const liberarPrevia = () => {
+    setMostrarOverlay(false);
+    sessionStorage.setItem('seos_trilhas_aviso', 'true');
+    requestAnimationFrame(() => {
+      ajustarEscala();
+      setTimeout(ajustarEscala, 200);
+    });
+  };
+
+  return (
+    <div>
+      {!mostrarOverlay && (
+        <StatusNotice
+          eyebrow="Trilhas de Capacitação"
+          badge="Em implantação"
+          title="Mapeamento preliminar em validação"
+          description="Parte dos materiais já está disponível e outros módulos estão em produção ou atualização pela equipe SEOS/MG."
+          compact={true}
+        />
+      )}
+
+      <div ref={containerRef} className="trilhas-iframe-container">
+        {mostrarOverlay && (
+          <StatusNotice
+            overlay={true}
+            eyebrow="SEOS/MG · Prévia"
+            badge="Em implantação"
+            title="Trilhas de Capacitação em Implantação"
+            description="Esta página exibe a estrutura inicial das trilhas para o SUS/MG. Alguns conteúdos ainda estão em produção ou revisão."
+            buttonText="Visualizar trilhas"
+            onConfirm={liberarPrevia}
+            secondaryText="Voltar ao início"
+            secondaryHref={homeUrl}
+          />
+        )}
+
+        <iframe
+          ref={iframeRef}
+          src={trilhasHtmlUrl}
+          title="Trilhas de Capacitação"
+          style={{ pointerEvents: mostrarOverlay ? 'none' : 'auto' }}
+        />
+      </div>
+    </div>
+  );
+}
+
+<TrilhasEmbed />
+
+<style>{`
+  .pagina-trilhas .container {
+    max-width: 1400px !important;
+  }
+
+  .pagina-trilhas .col {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .trilhas-iframe-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  .trilhas-iframe-container iframe {
+    width: 100%;
+    height: 1400px;
+    border: none;
+    display: block;
+  }
+
+  @media screen and (max-width: 768px) {
+    .trilhas-iframe-container iframe {
+      width: 1200px;
+    }
+  }
+`}</style>
