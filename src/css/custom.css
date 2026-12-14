@@ -17,7 +17,7 @@
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary: #79b9b4;
   --ifm-color-primary-dark: #21af90;
   --ifm-color-primary-darker: #1fa588;
   --ifm-color-primary-darkest: #1a8870;
@@ -25,6 +25,29 @@
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  /* Superfícies e leitura mais confortáveis no dark */
+  --ifm-background-color: #121719;
+  --ifm-background-surface-color: #101618;
+  --ifm-navbar-background-color: #151c1f;
+  --ifm-footer-background-color: #344a53;
+  --ifm-color-content-secondary: #b6c4c9;
+}
+
+/* Deixa a faixa verde do topo mais sóbria no modo escuro */
+[data-theme='dark'] .hero--primary {
+  background-color: #144d3e;
+  color: #f0f7f5;
+}
+
+[data-theme='dark'] .hero--primary .hero__title,
+[data-theme='dark'] .hero--primary .hero__subtitle {
+  color: #f0f7f5;
+}
+
+[data-theme='dark'] .footer,
+[data-theme='dark'] .footer--dark {
+  background-color: #1b1f20 !important; /* Coloque aqui a cor que você quer testar */
 }
 
 .heroDistance {
