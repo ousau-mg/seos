@@ -150,8 +150,8 @@ export default function Home() {
               />
               <InfoCard
                 iconName="andrsrxn:file-paper-clip"
-                title="Respostas padrão"
-                description="Guia com modelos das principais respostas padrão."
+                title="Modelos de tramitação"
+                description="Modelos adaptáveis para cada etapa da tramitação de manifestações no Seos/MG."
                 link="/seos/docs/Guia_Respostas"
                 linkText="Acessar"
               />

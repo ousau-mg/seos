@@ -4,7 +4,6 @@ sidebar_position: 4
 
 import Accordion from '@site/src/components/dobravel';
 import { LinkRow } from '@site/src/components/tabela';
-import Heading from '@theme/Heading';
 import StatusNotice from '@site/src/components/StatusNotice';
 
 # Paineis e relatórios
@@ -13,16 +12,12 @@ import StatusNotice from '@site/src/components/StatusNotice';
 
 <section className="bi-section">
 
-  <Heading as="h3" className="bi-section-title">
-    OUSAU - REGIONAIS E MUNICÍPIOS
-  </Heading>
-
   {/* AVISO PARA DISPOSITIVOS MOBILE */}
   <div className="bi-mobile-only">
     <StatusNotice
       icon="gridicons:notice-outline"
       title="Visualização em tela ampla recomendada"
-      badge = ""
+      badge=""
       description="Para uma melhor experiência de visualização, recomendamos acessar este painel por um computador."
       compact={true}
     />
@@ -32,11 +27,17 @@ import StatusNotice from '@site/src/components/StatusNotice';
     <div className="bi-report-container">
       <iframe
         src="https://app.powerbi.com/view?r=eyJrIjoiMmQwOWRhZWUtZmRmYS00NjJhLTkxZDQtYTQyZGJkNzcxZmFiIiwidCI6IjUzMzU2OTg2LTY4OGMtNGNiOS1hZTNhLWU4ZGJmNjkxMWE0MyJ9&pageName=1f31c2184a0390c03010"
-        title="BI Interno - OUSAU Regionais e Municípios"
+        title="BI Interno - Situação das manifestações do SEOS/MG"
         allowFullScreen
       />
     </div>
   </div>
+
+  <p className="bi-dica-navegacao">
+    <strong>
+      Dica: você pode verificar os diferentes tipos de consultas e relatórios ao trocar as páginas do painel clicando nas setas ou no meio da barra inferior.
+    </strong>
+  </p>
 
 </section>
 
@@ -46,9 +47,11 @@ import StatusNotice from '@site/src/components/StatusNotice';
     margin-bottom: 30px;
   }
 
-  .bi-section-title {
-    font-size: 20px;
-    margin: 20px 0 14px;
+  .bi-dica-navegacao {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
 
   /* AVISO MOBILE: oculto no desktop */
@@ -56,11 +59,11 @@ import StatusNotice from '@site/src/components/StatusNotice';
     display: none;
   }
 
-  /* CONTAINER DESKTOP: altura maior sem cortar a barra inferior do Power BI */
+  /* CONTAINER DESKTOP: altura ajustada para reduzir espaço vazio embaixo */
   .bi-mobile-scroll {
     width: 100%;
-    height: 680px;
-    min-height: 550px;
+    height: 540px;
+    min-height: 460px;
     overflow: hidden;
     border: 1px solid var(--ifm-color-emphasis-300);
     border-radius: 8px;
@@ -89,9 +92,8 @@ import StatusNotice from '@site/src/components/StatusNotice';
       margin-bottom: 0.75rem;
     }
 
-    .bi-section-title {
-      font-size: 17px;
-      line-height: 1.4;
+    .bi-dica-navegacao {
+      font-size: 0.86rem;
     }
 
     .bi-mobile-scroll {
@@ -135,7 +137,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
 ### Trimestrais
 
 <Accordion title="2026">
-   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
     <LinkRow 
       tema="1° Relatório trimestral 2026" 
       desc="Relatório 1º Trimestre 2026" 
@@ -148,7 +150,6 @@ import StatusNotice from '@site/src/components/StatusNotice';
     />
   </div>
 </Accordion>
-
 
 <Accordion title="2025">
   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -174,6 +175,7 @@ import StatusNotice from '@site/src/components/StatusNotice';
     />
   </div>
 </Accordion>
+
 <Accordion title="2024">
   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
     <LinkRow 
@@ -189,12 +191,12 @@ import StatusNotice from '@site/src/components/StatusNotice';
     <LinkRow 
       tema="3° Relatório trimestral 2024" 
       desc="Relatório 3º Trimestre 2024" 
-      url="/seos/img/3º Relatório Trimestral 2024.pdf" 
+      url="/seos/img/3° Relatório Trimestral 2024.pdf" 
     />
     <LinkRow 
       tema="4° Relatório trimestral 2024" 
       desc="Relatório 4º Trimestre 2024"
-      url="/seos/img/4º Relatório Trimestral 2024.pdf" 
+      url="/seos/img/4° Relatório Trimestral 2024.pdf" 
     />
   </div>
 </Accordion>
@@ -202,21 +204,21 @@ import StatusNotice from '@site/src/components/StatusNotice';
 ### Anuais
 
 <Accordion title="2025">
-   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
     <LinkRow 
       tema="Relatório Anual 2025" 
       desc="Relatório Anual 2025" 
       url="/seos/img/Relatório Anual 2025.pdf" 
     />
-    
   </div>
 </Accordion>
+
 <Accordion title="2024">
-   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-<LinkRow 
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <LinkRow 
       tema="Relatório Anual 2024" 
       desc="Relatório Anual 2024" 
       url="/seos/img/Relatório Anual 2024.pdf" 
     />
-    </div>
-    </Accordion>
+  </div>
+</Accordion>

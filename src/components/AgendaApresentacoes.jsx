@@ -66,6 +66,65 @@ function buscarCampo(raw, candidatos) {
   return '';
 }
 
+function normalizarUrlCSV(url) {
+  const limpa = String(url || '').trim();
+  if (!limpa) return '';
+
+  // Se for um link padrão de arquivo do Google Drive (/file/d/ID/view...), converte para download direto
+  const matchDriveFile = limpa.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (matchDriveFile && matchDriveFile[1]) {
+    return `https://drive.google.com/uc?export=download&id=${matchDriveFile[1]}`;
+  }
+
+  return limpa;
+}
+
+// Converte "DD/MM/AAAA" ou "AAAA-MM-DD" para timestamp local à meia-noite (00:00:00)
+function parseDataEvento(valorData) {
+  if (!valorData) return null;
+  const texto = String(valorData).trim();
+
+  const matchBR = texto.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (matchBR) {
+    const dia = Number(matchBR[1]);
+    const mes = Number(matchBR[2]) - 1;
+    const ano = Number(matchBR[3]);
+    const dt = new Date(ano, mes, dia);
+    if (
+      dt.getFullYear() === ano &&
+      dt.getMonth() === mes &&
+      dt.getDate() === dia
+    ) {
+      dt.setHours(0, 0, 0, 0);
+      return dt.getTime();
+    }
+  }
+
+  const matchISO = texto.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (matchISO) {
+    const ano = Number(matchISO[1]);
+    const mes = Number(matchISO[2]) - 1;
+    const dia = Number(matchISO[3]);
+    const dt = new Date(ano, mes, dia);
+    if (
+      dt.getFullYear() === ano &&
+      dt.getMonth() === mes &&
+      dt.getDate() === dia
+    ) {
+      dt.setHours(0, 0, 0, 0);
+      return dt.getTime();
+    }
+  }
+
+  return null;
+}
+
+function getHojeTimestamp() {
+  const agora = new Date();
+  agora.setHours(0, 0, 0, 0);
+  return agora.getTime();
+}
+
 function normalizarLinha(raw, index) {
   const data = buscarCampo(raw, ['data']);
   const tipo = buscarCampo(raw, ['tipo de acao', 'tipo', 'acao']);
@@ -118,10 +177,12 @@ function normalizarLinha(raw, index) {
 
   const link = obs.startsWith('http') ? obs : '';
   const responsavel = publico || (!link ? obs : '');
+  const dataTimestamp = parseDataEvento(data);
 
   return {
     _id: index,
     data,
+    dataTimestamp,
     titulo,
     tipo: tipo || 'Ação / Orientação',
     descricao: descricaoCompleta,
@@ -188,16 +249,20 @@ async function lerTextoComEncoding(response) {
 }
 
 export default function AgendaApresentacoes({
+  csvUrl = '',
   csvPath = '/img/Registro_Acoes_Sensibilizacao.csv',
   tituloFiltro = 'Filtrar por tipo',
   limiteInicial = 12,
 }) {
-  const urlCsv = useBaseUrl(csvPath);
+  const urlLocal = useBaseUrl(csvPath);
+  const urlFonte = normalizarUrlCSV(csvUrl) || urlLocal;
+
   const [itens, setItens] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
   const [busca, setBusca] = useState('');
   const [tipoSelecionado, setTipoSelecionado] = useState('Todos');
+  const [apenasProximos, setApenasProximos] = useState(false);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [mostrarTodos, setMostrarTodos] = useState(false);
 
@@ -206,16 +271,28 @@ export default function AgendaApresentacoes({
     setCarregando(true);
     setErro('');
 
-    fetch(urlCsv)
+    fetch(urlFonte)
       .then(async (res) => {
         if (!res.ok) {
-          throw new Error(`Não foi possível carregar a planilha em: ${urlCsv}`);
+          throw new Error(
+            `Não foi possível carregar a planilha (${res.status}) em: ${urlFonte}`
+          );
         }
         return lerTextoComEncoding(res);
       })
       .then((texto) => {
         if (!ativo) return;
-        const parsed = parseCSV(texto);
+        const textoLimpo = texto.trim();
+        if (
+          textoLimpo.startsWith('<!doctype html') ||
+          textoLimpo.startsWith('<html') ||
+          textoLimpo.includes('<!DOCTYPE html')
+        ) {
+          throw new Error(
+            'O link retornou uma página HTML em vez do arquivo CSV (verifique se o arquivo está público e se o link é de download direto).'
+          );
+        }
+        const parsed = parseCSV(textoLimpo);
         if (parsed.length === 0) {
           throw new Error('Nenhum registro válido encontrado no CSV.');
         }
@@ -224,14 +301,30 @@ export default function AgendaApresentacoes({
       })
       .catch((err) => {
         if (!ativo) return;
-        setErro(err.message || 'Erro ao ler os dados.');
+        setErro(
+          err.message ||
+            'Erro ao ler os dados da URL (verifique permissões, CORS ou se o link entrega o CSV direto).'
+        );
         setCarregando(false);
       });
 
     return () => {
       ativo = false;
     };
-  }, [urlCsv]);
+  }, [urlFonte]);
+
+  const hojeTs = useMemo(() => getHojeTimestamp(), []);
+
+  const proximosEventosOrdenados = useMemo(() => {
+    return itens
+      .filter((item) => item.dataTimestamp !== null && item.dataTimestamp >= hojeTs)
+      .sort((a, b) => a.dataTimestamp - b.dataTimestamp);
+  }, [itens, hojeTs]);
+
+  const top3Proximos = useMemo(
+    () => proximosEventosOrdenados.slice(0, 3),
+    [proximosEventosOrdenados]
+  );
 
   const tiposDisponiveis = useMemo(() => {
     const setTipos = new Set();
@@ -243,7 +336,14 @@ export default function AgendaApresentacoes({
 
   const itensFiltrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
-    return itens.filter((item) => {
+
+    const base = itens.filter((item) => {
+      if (apenasProximos) {
+        if (item.dataTimestamp === null || item.dataTimestamp < hojeTs) {
+          return false;
+        }
+      }
+
       const bateTipo =
         tipoSelecionado === 'Todos' ||
         (item.tipo || '').toLowerCase() === tipoSelecionado.toLowerCase();
@@ -265,14 +365,40 @@ export default function AgendaApresentacoes({
 
       return camposTexto.includes(termo);
     });
-  }, [itens, busca, tipoSelecionado]);
+
+    if (!termo && tipoSelecionado === 'Todos') {
+      const futuros = base
+        .filter((i) => i.dataTimestamp !== null && i.dataTimestamp >= hojeTs)
+        .sort((a, b) => a.dataTimestamp - b.dataTimestamp);
+
+      const outros = base.filter(
+        (i) => i.dataTimestamp === null || i.dataTimestamp < hojeTs
+      );
+
+      return [...futuros, ...outros];
+    }
+
+    return base;
+  }, [itens, busca, tipoSelecionado, apenasProximos, hojeTs]);
 
   const itensExibidos = useMemo(() => {
-    if (mostrarTodos || busca.trim() || tipoSelecionado !== 'Todos') {
+    if (
+      mostrarTodos ||
+      busca.trim() ||
+      tipoSelecionado !== 'Todos' ||
+      apenasProximos
+    ) {
       return itensFiltrados;
     }
     return itensFiltrados.slice(0, limiteInicial);
-  }, [itensFiltrados, mostrarTodos, busca, tipoSelecionado, limiteInicial]);
+  }, [
+    itensFiltrados,
+    mostrarTodos,
+    busca,
+    tipoSelecionado,
+    apenasProximos,
+    limiteInicial,
+  ]);
 
   if (carregando) {
     return (
@@ -294,6 +420,7 @@ export default function AgendaApresentacoes({
     !mostrarTodos &&
     !busca.trim() &&
     tipoSelecionado === 'Todos' &&
+    !apenasProximos &&
     itensFiltrados.length > limiteInicial;
 
   return (
@@ -310,6 +437,23 @@ export default function AgendaApresentacoes({
             className="agenda-seos-input"
           />
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setApenasProximos((prev) => !prev);
+            setMostrarTodos(false);
+          }}
+          className={`agenda-seos-toggle-filtro ${
+            apenasProximos ? 'is-destaque' : ''
+          }`}
+        >
+          <Icon
+            icon="mdi:calendar-clock"
+            style={{ verticalAlign: '-2px', marginRight: '6px' }}
+          />
+          Próximos eventos ({proximosEventosOrdenados.length})
+        </button>
 
         {tiposDisponiveis.length > 1 && (
           <button
@@ -356,13 +500,16 @@ export default function AgendaApresentacoes({
             })}
           </div>
 
-          {tipoSelecionado !== 'Todos' && (
+          {(tipoSelecionado !== 'Todos' || apenasProximos) && (
             <button
               type="button"
-              onClick={() => setTipoSelecionado('Todos')}
+              onClick={() => {
+                setTipoSelecionado('Todos');
+                setApenasProximos(false);
+              }}
               className="agenda-seos-limpar-filtro"
             >
-              Limpar filtro
+              Limpar filtros
             </button>
           )}
         </div>
@@ -381,14 +528,22 @@ export default function AgendaApresentacoes({
               const ehApresentacao = (item.tipo || '')
                 .toLowerCase()
                 .includes('apresenta');
+              const ehProximoTop3 = top3Proximos.some((p) => p._id === item._id);
 
               return (
                 <article key={item._id} className="agenda-seos-card">
                   <div>
                     <div className="agenda-seos-card-topo">
-                      {item.tipo && (
-                        <span className="agenda-seos-badge">{item.tipo}</span>
-                      )}
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        {item.tipo && (
+                          <span className="agenda-seos-badge">{item.tipo}</span>
+                        )}
+                        {ehProximoTop3 && (
+                          <span className="agenda-seos-badge is-proximo">
+                            Próximo
+                          </span>
+                        )}
+                      </div>
                       {item.data && (
                         <span className="agenda-seos-data">
                           <Icon
@@ -616,6 +771,11 @@ export default function AgendaApresentacoes({
           border-radius: 6px;
           background: rgba(36, 92, 63, 0.12);
           color: #245c3f;
+        }
+
+        .agenda-seos-badge.is-proximo {
+          background: #245c3f;
+          color: #ffffff;
         }
 
         .agenda-seos-data {

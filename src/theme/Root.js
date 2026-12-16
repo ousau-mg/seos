@@ -21,7 +21,7 @@ const ATALHOS_SECOES = [
     link: '/seos/Trilhas',
   },
   {
-    titulo: 'Respostas padrão',
+    titulo: 'Modelos de tramitação',
     icone: 'andrsrxn:file-paper-clip',
     link: '/seos/docs/Guia_Respostas',
   },
