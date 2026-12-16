@@ -419,12 +419,15 @@ div > .link-row-item:last-child {
 /* ==========================================================================
    Telas grandes e videowall / sala de situação (ex.: 4x4)
    ========================================================================== */
+
+/* Em monitores Full HD (1920px), mantém a Home centralizada e expande só docs */
 @media screen and (min-width: 1920px) {
-  .main-wrapper .container {
+  [class*='docMainContainer'] .container {
     max-width: 1800px;
   }
 }
 
+/* Em telas gigantes / videowall (ex.: 4x4), expande o site todo proporcionalmente */
 @media screen and (min-width: 3000px) {
   :root {
     --ifm-font-size-base: 24px;
