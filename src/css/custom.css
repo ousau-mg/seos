@@ -1,7 +1,7 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+- Any CSS included here will be global. The classic template
+- bundles Infima by default. Infima is a CSS framework designed to
+- work well for content-centric websites.
  */
 
 :root {
@@ -413,5 +413,32 @@ div > .link-row-item:last-child {
   .seos-btn-sidebar-fluido,
   .seos-painel-recolhido {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Telas grandes e videowall / sala de situação (ex.: 4x4)
+   ========================================================================== */
+@media screen and (min-width: 1920px) {
+  .main-wrapper .container {
+    max-width: 1800px;
+  }
+}
+
+@media screen and (min-width: 3000px) {
+  :root {
+    --ifm-font-size-base: 24px;
+    --seos-toc-largura: 340px;
+    --seos-toc-direita: 32px;
+  }
+
+  .main-wrapper .container,
+  .container.margin-vert--lg.margin-bottom--xl {
+    max-width: 94vw;
+  }
+
+  [class*='docItemCol'] {
+    max-width: none !important;
+    margin-right: calc(var(--seos-toc-largura) + var(--seos-toc-direita) + 32px) !important;
   }
 }
