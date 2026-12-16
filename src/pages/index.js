@@ -150,8 +150,8 @@ export default function Home() {
               />
               <InfoCard
                 iconName="andrsrxn:file-paper-clip"
-                title="Modelos de tramitação"
-                description="Modelos adaptáveis para cada etapa da tramitação de manifestações no Seos/MG."
+                title="Modelos de texto"
+                description="Modelos de texto adaptáveis para uso em cada etapa o processo de tramitação de manifestações no SEOS/MG."
                 link="/seos/docs/Guia_Respostas"
                 linkText="Acessar"
               />
