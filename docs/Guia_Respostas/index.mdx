@@ -7,37 +7,17 @@ title: Modelos de texto para tramitação de manifestações
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import VideoPlayer from '@site/src/components/VideoPlayer';
 
-<div style={{
-  maxWidth: '100%',
-  width: '100%', 
-  height: '85vh', 
-  border: '2px solid var(--ifm-color-emphasis-300)', 
-  borderRadius: '8px', 
-  marginTop: '16px',
-  marginBottom: '2.5rem',
-  overflow: 'hidden' 
-}}>
-  <iframe 
-    src={useBaseUrl('/Resposta/')} 
-    style={{ 
-      width: '100%', 
-      height: '100%', 
-      border: 'none',
-      display: 'block'
-    }} 
+<div className="modelos-iframe-box">
+  <iframe
+    src={useBaseUrl('/Resposta/')}
     title="Modelos de texto para tramitação de manifestações"
   />
 </div>
 
 ---
-<div style={{ textAlign: 'center' }}>
-
-## Como estruturar uma denúncia perfeita
-
-</div>
-
-<div style={{ textAlign: 'center', marginTop: '1rem' }}>
-  <p style={{ color: 'var(--ifm-color-content-secondary)', marginBottom: '1.5rem' }}>
+<div className="modelos-video-secao">
+  <h2>Como estruturar uma denúncia perfeita</h2>
+  <p>
     Confira as orientações práticas para registrar e responder denúncias com clareza e completude no SUS.
   </p>
   <VideoPlayer
@@ -46,3 +26,59 @@ import VideoPlayer from '@site/src/components/VideoPlayer';
     isLocal={true}
   />
 </div>
+
+<style>{`
+  .modelos-iframe-box {
+    max-width: 100%;
+    width: 100%;
+    height: 85vh;
+    border: 2px solid var(--ifm-color-emphasis-300);
+    border-radius: 8px;
+    margin-top: 16px;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .modelos-iframe-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .modelos-video-secao {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .modelos-video-secao p {
+    color: var(--ifm-color-content-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    article h1:first-of-type,
+    .theme-doc-markdown > header h1 {
+      font-size: 1.45rem !important;
+      line-height: 1.25 !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .modelos-iframe-box {
+      height: 75vh;
+      margin-top: 12px;
+      margin-bottom: 1.75rem;
+    }
+
+    .modelos-video-secao h2 {
+      font-size: 1.25rem !important;
+      line-height: 1.3 !important;
+    }
+
+    .modelos-video-secao p {
+      font-size: 0.9rem !important;
+      margin-bottom: 1rem !important;
+    }
+  }
+`}</style>

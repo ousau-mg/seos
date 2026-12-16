@@ -70,7 +70,6 @@ function normalizarUrlCSV(url) {
   const limpa = String(url || '').trim();
   if (!limpa) return '';
 
-  // Se for um link padrão de arquivo do Google Drive (/file/d/ID/view...), converte para download direto
   const matchDriveFile = limpa.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (matchDriveFile && matchDriveFile[1]) {
     return `https://drive.google.com/uc?export=download&id=${matchDriveFile[1]}`;
@@ -262,6 +261,7 @@ export default function AgendaApresentacoes({
   const [erro, setErro] = useState('');
   const [busca, setBusca] = useState('');
   const [tipoSelecionado, setTipoSelecionado] = useState('Todos');
+  const [apenasHoje, setApenasHoje] = useState(false);
   const [apenasProximos, setApenasProximos] = useState(false);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [mostrarTodos, setMostrarTodos] = useState(false);
@@ -315,9 +315,15 @@ export default function AgendaApresentacoes({
 
   const hojeTs = useMemo(() => getHojeTimestamp(), []);
 
+  const eventosHojeOrdenados = useMemo(() => {
+    return itens.filter(
+      (item) => item.dataTimestamp !== null && item.dataTimestamp === hojeTs
+    );
+  }, [itens, hojeTs]);
+
   const proximosEventosOrdenados = useMemo(() => {
     return itens
-      .filter((item) => item.dataTimestamp !== null && item.dataTimestamp >= hojeTs)
+      .filter((item) => item.dataTimestamp !== null && item.dataTimestamp > hojeTs)
       .sort((a, b) => a.dataTimestamp - b.dataTimestamp);
   }, [itens, hojeTs]);
 
@@ -338,8 +344,14 @@ export default function AgendaApresentacoes({
     const termo = busca.trim().toLowerCase();
 
     const base = itens.filter((item) => {
+      if (apenasHoje) {
+        if (item.dataTimestamp === null || item.dataTimestamp !== hojeTs) {
+          return false;
+        }
+      }
+
       if (apenasProximos) {
-        if (item.dataTimestamp === null || item.dataTimestamp < hojeTs) {
+        if (item.dataTimestamp === null || item.dataTimestamp <= hojeTs) {
           return false;
         }
       }
@@ -367,25 +379,30 @@ export default function AgendaApresentacoes({
     });
 
     if (!termo && tipoSelecionado === 'Todos') {
+      const hoje = base.filter(
+        (i) => i.dataTimestamp !== null && i.dataTimestamp === hojeTs
+      );
+
       const futuros = base
-        .filter((i) => i.dataTimestamp !== null && i.dataTimestamp >= hojeTs)
+        .filter((i) => i.dataTimestamp !== null && i.dataTimestamp > hojeTs)
         .sort((a, b) => a.dataTimestamp - b.dataTimestamp);
 
       const outros = base.filter(
         (i) => i.dataTimestamp === null || i.dataTimestamp < hojeTs
       );
 
-      return [...futuros, ...outros];
+      return [...hoje, ...futuros, ...outros];
     }
 
     return base;
-  }, [itens, busca, tipoSelecionado, apenasProximos, hojeTs]);
+  }, [itens, busca, tipoSelecionado, apenasHoje, apenasProximos, hojeTs]);
 
   const itensExibidos = useMemo(() => {
     if (
       mostrarTodos ||
       busca.trim() ||
       tipoSelecionado !== 'Todos' ||
+      apenasHoje ||
       apenasProximos
     ) {
       return itensFiltrados;
@@ -396,6 +413,7 @@ export default function AgendaApresentacoes({
     mostrarTodos,
     busca,
     tipoSelecionado,
+    apenasHoje,
     apenasProximos,
     limiteInicial,
   ]);
@@ -420,6 +438,7 @@ export default function AgendaApresentacoes({
     !mostrarTodos &&
     !busca.trim() &&
     tipoSelecionado === 'Todos' &&
+    !apenasHoje &&
     !apenasProximos &&
     itensFiltrados.length > limiteInicial;
 
@@ -438,45 +457,66 @@ export default function AgendaApresentacoes({
           />
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setApenasProximos((prev) => !prev);
-            setMostrarTodos(false);
-          }}
-          className={`agenda-seos-toggle-filtro ${
-            apenasProximos ? 'is-destaque' : ''
-          }`}
-        >
-          <Icon
-            icon="mdi:calendar-clock"
-            style={{ verticalAlign: '-2px', marginRight: '6px' }}
-          />
-          Próximos eventos ({proximosEventosOrdenados.length})
-        </button>
-
-        {tiposDisponiveis.length > 1 && (
+        <div className="agenda-seos-acoes-filtro">
           <button
             type="button"
-            onClick={() => setFiltrosAbertos((prev) => !prev)}
-            aria-expanded={filtrosAbertos}
+            onClick={() => {
+              setApenasHoje((prev) => !prev);
+              setApenasProximos(false);
+              setMostrarTodos(false);
+            }}
             className={`agenda-seos-toggle-filtro ${
-              filtrosAbertos || tipoSelecionado !== 'Todos' ? 'is-destaque' : ''
+              apenasHoje ? 'is-destaque-hoje' : ''
             }`}
           >
             <Icon
-              icon="mdi:filter-variant"
+              icon="mdi:calendar-today"
               style={{ verticalAlign: '-2px', marginRight: '6px' }}
             />
-            {tipoSelecionado !== 'Todos'
-              ? `Filtro: ${tipoSelecionado}`
-              : 'Filtros'}
-            <Icon
-              icon={filtrosAbertos ? 'mdi:chevron-up' : 'mdi:chevron-down'}
-              style={{ verticalAlign: '-2px', marginLeft: '4px' }}
-            />
+            Hoje ({eventosHojeOrdenados.length})
           </button>
-        )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setApenasProximos((prev) => !prev);
+              setApenasHoje(false);
+              setMostrarTodos(false);
+            }}
+            className={`agenda-seos-toggle-filtro ${
+              apenasProximos ? 'is-destaque' : ''
+            }`}
+          >
+            <Icon
+              icon="mdi:calendar-clock"
+              style={{ verticalAlign: '-2px', marginRight: '6px' }}
+            />
+            Próximos eventos ({proximosEventosOrdenados.length})
+          </button>
+
+          {tiposDisponiveis.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setFiltrosAbertos((prev) => !prev)}
+              aria-expanded={filtrosAbertos}
+              className={`agenda-seos-toggle-filtro ${
+                filtrosAbertos || tipoSelecionado !== 'Todos' ? 'is-destaque' : ''
+              }`}
+            >
+              <Icon
+                icon="mdi:filter-variant"
+                style={{ verticalAlign: '-2px', marginRight: '6px' }}
+              />
+              {tipoSelecionado !== 'Todos'
+                ? `Filtro: ${tipoSelecionado}`
+                : 'Filtros'}
+              <Icon
+                icon={filtrosAbertos ? 'mdi:chevron-up' : 'mdi:chevron-down'}
+                style={{ verticalAlign: '-2px', marginLeft: '4px' }}
+              />
+            </button>
+          )}
+        </div>
       </div>
 
       {filtrosAbertos && tiposDisponiveis.length > 1 && (
@@ -500,11 +540,12 @@ export default function AgendaApresentacoes({
             })}
           </div>
 
-          {(tipoSelecionado !== 'Todos' || apenasProximos) && (
+          {(tipoSelecionado !== 'Todos' || apenasHoje || apenasProximos) && (
             <button
               type="button"
               onClick={() => {
                 setTipoSelecionado('Todos');
+                setApenasHoje(false);
                 setApenasProximos(false);
               }}
               className="agenda-seos-limpar-filtro"
@@ -528,15 +569,26 @@ export default function AgendaApresentacoes({
               const ehApresentacao = (item.tipo || '')
                 .toLowerCase()
                 .includes('apresenta');
-              const ehProximoTop3 = top3Proximos.some((p) => p._id === item._id);
+              const ehHoje =
+                item.dataTimestamp !== null && item.dataTimestamp === hojeTs;
+              const ehProximoTop3 =
+                !ehHoje && top3Proximos.some((p) => p._id === item._id);
 
               return (
-                <article key={item._id} className="agenda-seos-card">
+                <article
+                  key={item._id}
+                  className={`agenda-seos-card ${ehHoje ? 'is-card-hoje' : ''}`}
+                >
                   <div>
                     <div className="agenda-seos-card-topo">
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                         {item.tipo && (
                           <span className="agenda-seos-badge">{item.tipo}</span>
+                        )}
+                        {ehHoje && (
+                          <span className="agenda-seos-badge is-hoje">
+                            Hoje
+                          </span>
                         )}
                         {ehProximoTop3 && (
                           <span className="agenda-seos-badge is-proximo">
@@ -628,6 +680,7 @@ export default function AgendaApresentacoes({
       <style>{`
         .agenda-seos-wrapper {
           margin: 1.25rem 0 2rem;
+          width: 100%;
         }
 
         .agenda-seos-controles {
@@ -637,6 +690,13 @@ export default function AgendaApresentacoes({
           align-items: center;
           justify-content: space-between;
           margin-bottom: 1rem;
+        }
+
+        .agenda-seos-acoes-filtro {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          align-items: center;
         }
 
         .agenda-seos-busca {
@@ -661,7 +721,7 @@ export default function AgendaApresentacoes({
           border: 1px solid var(--ifm-color-emphasis-300);
           background: var(--ifm-background-surface-color);
           color: var(--ifm-font-color-base);
-          font-size: clamp(0.9rem, 2vw, 0.98rem);
+          font-size: clamp(0.9rem, 1.2vw, 1.05rem);
         }
 
         .agenda-seos-input:focus {
@@ -672,12 +732,14 @@ export default function AgendaApresentacoes({
         .agenda-seos-toggle-filtro {
           display: inline-flex;
           align-items: center;
-          padding: 0.55rem 0.9rem;
+          justify-content: center;
+          min-height: 38px;
+          padding: 0.5rem 0.85rem;
           border-radius: 8px;
           border: 1px solid var(--ifm-color-emphasis-300);
           background: var(--ifm-background-surface-color);
           color: var(--ifm-font-color-base);
-          font-size: 0.9rem;
+          font-size: 0.88rem;
           font-weight: 600;
           cursor: pointer;
           white-space: nowrap;
@@ -687,6 +749,12 @@ export default function AgendaApresentacoes({
           border-color: #245c3f;
           color: #245c3f;
           background: rgba(36, 92, 63, 0.08);
+        }
+
+        .agenda-seos-toggle-filtro.is-destaque-hoje {
+          border-color: #149c7f;
+          color: #149c7f;
+          background: rgba(20, 156, 127, 0.12);
         }
 
         .agenda-seos-painel-filtros {
@@ -738,8 +806,9 @@ export default function AgendaApresentacoes({
 
         .agenda-seos-lista {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-          gap: 14px;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 16px;
+          width: 100%;
         }
 
         .agenda-seos-card {
@@ -751,6 +820,11 @@ export default function AgendaApresentacoes({
           padding: 1rem 1.15rem;
           background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
           box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .agenda-seos-card.is-card-hoje {
+          border-color: #149c7f;
+          box-shadow: 0 4px 12px rgba(20, 156, 127, 0.12);
         }
 
         .agenda-seos-card-topo {
@@ -773,6 +847,11 @@ export default function AgendaApresentacoes({
           color: #245c3f;
         }
 
+        .agenda-seos-badge.is-hoje {
+          background: #149c7f;
+          color: #ffffff;
+        }
+
         .agenda-seos-badge.is-proximo {
           background: #245c3f;
           color: #ffffff;
@@ -784,7 +863,7 @@ export default function AgendaApresentacoes({
         }
 
         .agenda-seos-titulo {
-          font-size: clamp(1rem, 2.5vw, 1.12rem);
+          font-size: clamp(1rem, 1.4vw, 1.15rem);
           line-height: 1.35;
           margin: 0 0 0.55rem;
         }
@@ -862,7 +941,63 @@ export default function AgendaApresentacoes({
           color: #c62828;
         }
 
+        /* Telas largas / videowall: aproveita melhor a largura com mais colunas */
+        @media screen and (min-width: 1920px) {
+          .agenda-seos-lista {
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+          }
+        }
+
+        @media screen and (min-width: 3000px) {
+          .agenda-seos-lista {
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 24px;
+          }
+
+          .agenda-seos-toggle-filtro,
+          .agenda-seos-input {
+            font-size: 1rem;
+            padding: 0.7rem 1.1rem;
+          }
+
+          .agenda-seos-input {
+            padding-left: 2.6rem;
+          }
+        }
+
         @media screen and (max-width: 768px) {
+          .agenda-seos-controles {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+          }
+
+          .agenda-seos-busca {
+            flex: none;
+            width: 100%;
+          }
+
+          .agenda-seos-acoes-filtro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+          }
+
+          .agenda-seos-acoes-filtro > .agenda-seos-toggle-filtro:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
+
+          .agenda-seos-toggle-filtro {
+            width: 100%;
+            min-height: 40px;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.84rem;
+            white-space: normal;
+            text-align: center;
+          }
+
           .agenda-seos-lista {
             grid-template-columns: 1fr;
             gap: 10px;
