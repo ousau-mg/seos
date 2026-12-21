@@ -89,9 +89,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 }
 .welcome-text .hello{font-size:1.2rem;font-weight:700;color:var(--accent-ink);text-align:center}
 .welcome-text .cta{font-size:1.12rem;font-weight:700;color:var(--ink);text-align:center}
+.welcome-unified{background:var(--surface);border:1px solid var(--line);padding:24px 28px}
+.welcome-divider{border-top:1px dashed var(--line);margin:4px 0}
 .paths{width:100%;text-align:left}
 .bib-jump{width:100%;text-align:left}
-.welcome-footer{background:var(--surface);border-style:dashed;border-left-width:1px;border-color:var(--line);padding:16px 24px;gap:8px}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .path-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .path-card h2{font-size:1.1rem;color:var(--c)}
@@ -327,12 +328,15 @@ footer ul{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}
   <div class="wrap welcome">
     <div class="eyebrow">SEOS/MG · Trilhas de aprendizagem</div>
     <h1>Trilhas de Aprendizagem em Ouvidoria do SUS</h1>
-    <div class="welcome-text">
+    <div class="welcome-text welcome-unified">
       <p class="hello">Olá! Que bom ter você aqui.</p>
       <p>Ter uma ouvidoria do SUS é garantir que o cidadão seja ouvido perto de onde é atendido, cada manifestação traz uma informação valiosa para melhorar os serviços e orientar as decisões da gestão local.</p>
       <p>Esta trilha vai apoiar você em dois momentos. Primeiro, na implantação da ouvidoria no município, para que ela tenha estrutura e esteja conectada à rede estadual. Depois, no dia a dia da tramitação das manifestações, para que você saiba acolher, tratar e responder cada uma com segurança, qualidade e dentro do prazo.</p>
       <p>Se o seu município ainda não tem ouvidoria própria, ele já faz parte da rede: as manifestações chegam pela ouvidoria regional, e a sua equipe responde como ponto de resposta.</p>
-      <p>Vamos fazer esse caminho juntos, passo a passo. Todos começam pelo mesmo ponto: entender o que é a Ouvidoria do SUS, quais normas orientam o nosso trabalho e como a rede funciona no estado. Depois, cada um segue o percurso da sua função:</p>
+      <p>Vamos fazer esse caminho juntos, passo a passo. Todos começam pelo mesmo ponto: entender o que é a Ouvidoria do SUS, quais normas orientam o nosso trabalho e como a rede funciona no estado. Depois, cada um segue o percurso da sua função.</p>
+      <div class="welcome-divider" aria-hidden="true"></div>
+      <p>Em cada etapa, é indicado o que ler e assistir, proposta uma atividade prática e, ao final, verifica-se o que foi aprendido. Você pode seguir no seu ritmo e voltar aos materiais sempre que precisar.</p>
+      <p class="cta">Escolha o seu percurso e vamos começar?</p>
     </div>
     <div class="paths" aria-label="Percursos da trilha">
       <div class="path-card" style="--c:var(--t-gestor)">
@@ -350,10 +354,6 @@ footer ul{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}
         <p>Para a Ouvidoria de Saúde da OGE e as ouvidorias regionais, que coordenam e apoiam toda a rede.</p>
         <button type="button" class="path-btn" data-go="estadual">Começar este percurso</button>
       </div>
-    </div>
-    <div class="welcome-text welcome-footer">
-      <p>Em cada etapa, eu indico o que ler e assistir, proponho uma atividade prática e, ao final, você verifica o que aprendeu. Você pode seguir no seu ritmo e voltar aos materiais sempre que precisar.</p>
-      <p class="cta">Escolha o seu percurso e vamos começar?</p>
     </div>
     <div class="bib-jump" role="note">
       <p>
