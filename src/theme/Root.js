@@ -6,29 +6,14 @@ import Feedback from '@site/src/components/Feedback';
 
 const ATALHOS_SECOES = [
   {
-    titulo: 'Criando uma Ouvidoria',
-    icone: 'mdi:map-add',
-    link: '/seos/docs/SEOS/cartilhas',
-  },
-  {
     titulo: 'Normas e diretrizes',
     icone: 'akar-icons:book',
     link: '/seos/docs/SEOS/Normas_Diretrizes',
   },
   {
-    titulo: 'Trilhas de aprendizagem',
-    icone: 'pinhead:treasure-map',
-    link: '/seos/Trilhas',
-  },
-  {
-    titulo: 'Modelos de texto',
-    icone: 'andrsrxn:file-paper-clip',
-    link: '/seos/docs/Guia_Respostas',
-  },
-  {
-    titulo:"Lista de Ouvidorias",
-    icone:"mdi:format-list-bulleted",
-    link:"/seos/docs/Lista_Ouvidorias",
+    titulo: 'Criando uma Ouvidoria',
+    icone: 'mdi:map-add',
+    link: '/seos/docs/SEOS/cartilhas',
   },
   {
     titulo: 'Painéis e relatórios',
@@ -41,10 +26,28 @@ const ATALHOS_SECOES = [
     link:"/seos/docs/Agenda",
   },
   {
+    titulo:"Lista de Ouvidorias",
+    icone:"mdi:format-list-bulleted",
+    link:"/seos/docs/Lista_Ouvidorias",
+  },
+  {
+    titulo: 'Modelos de texto',
+    icone: 'andrsrxn:file-paper-clip',
+    link: '/seos/docs/Guia_Respostas',
+  },
+  {
     titulo: 'Canais e sistemas',
     icone: 'cuida:headset-outline',
     link: '/seos/docs/Canais_Atendimento',
   },
+  {
+    titulo: 'Trilhas de aprendizagem',
+    icone: 'pinhead:treasure-map',
+    link: '/seos/Trilhas',
+  },
+  
+
+  
 ];
 
 export default function Root({ children }) {
