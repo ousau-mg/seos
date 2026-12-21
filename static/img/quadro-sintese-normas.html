@@ -61,7 +61,26 @@ th:last-child,td:last-child{width:96px}
 .back:hover{text-decoration:underline}
 @media (prefers-color-scheme: dark){ .back{color:#121719} }
 .back-bottom{margin-top:32px}
-@media print{ .back{display:none} }
+.vid{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;vertical-align:1px;white-space:nowrap;text-decoration:none}
+.ev .t b .vid{display:inline-block}
+.fig{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;position:relative;display:block;padding:0;background:#fff;width:100%}
+.fig img{display:block;width:100%;height:auto}
+.fig .hint{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.figcap{font-size:.85rem;color:var(--muted);margin-top:6px}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(10,16,18,.92);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-bar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#0f1517;color:#fff;flex-wrap:wrap}
+.lb-bar button{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;background:#2a3438;color:#fff}
+.lb-bar button.pri{background:#149c7f}
+.lb-bar .sp{flex:1}
+.lb-bar .lvl{font-size:.85rem;color:#b6c4c9;min-width:52px;text-align:center}
+.lb-view{flex:1;overflow:auto;cursor:grab}
+.lb-view.drag{cursor:grabbing}
+.lb-view img{display:block;margin:0 auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.cfg div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.cfg b{display:block;color:var(--accent-ink)}
+@media print{ .back{display:none} .lb,.fig .hint{display:none} }
 @media print{ .wrap{padding:0} section{break-inside:avoid-page} a{color:inherit} }
 </style>
 </head>
@@ -70,7 +89,7 @@ th:last-child,td:last-child{width:96px}
   <a class="back" href="../index.html" onclick="return voltar(event)">← Voltar à trilha</a>
   <div class="eyebrow">Trilha de Aprendizagem SEOS/MG · Núcleo comum · Módulo C2</div>
   <h1>Quadro-síntese das normas do SEOS/MG</h1>
-  <p class="lead">As normas que orientam o trabalho das ouvidorias do SUS em Minas Gerais, em ordem cronológica, com o ponto principal de cada uma para a ouvidoria e o que mudou com o Decreto estadual nº 49.053/2025.</p>
+  <p class="lead">As normas que orientam o trabalho das ouvidorias do SUS em Minas Gerais, em ordem cronológica, com o ponto principal de cada uma para a ouvidoria e o que mudou com o Decreto estadual nº 49.053/2025. As marcas <span class="vid">▶ Parte I</span> e <span class="vid">▶ Parte II</span> indicam as normas apresentadas na videoaula Legislação e Bases Normativas.</p>
   <div class="legend">
     <span><i class="dot" style="background:var(--fed)"></i> Federal</span>
     <span><i class="dot" style="background:var(--mg)"></i> Estadual (Minas Gerais)</span>
@@ -79,22 +98,34 @@ th:last-child,td:last-child{width:96px}
   </div>
 
   <section>
+    <div class="eyebrow">Visão geral</div>
+    <h2>Infográfico da evolução normativa</h2>
+    <button type="button" class="fig" id="figBtn" aria-label="Ampliar o infográfico da evolução normativa do SEOS/MG"><img src="infografico-evolucao-normativa.jpg" alt="Infográfico da evolução normativa do SEOS/MG de 1988 a 2026" width="1671" height="941"><span class="hint">🔍 Clique para ampliar</span></button>
+    <p class="figcap">Infográfico ilustrativo. A linha do tempo e o quadro abaixo são a referência completa e atualizada.</p>
+  </section>
+
+  <section>
     <div class="eyebrow">Parte 1</div>
     <h2>Linha do tempo</h2>
     <div class="tl">
-      <div class="ev" style="--c:var(--fed)"><span class="y">1988</span><span class="t"><b>Constituição Federal</b><span>Art. 37, §3º: participação do usuário na administração pública e reclamações sobre os serviços. Arts. 196 a 198: saúde como direito e participação da comunidade no SUS.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">1990</span><span class="t"><b>Leis nº 8.080 e nº 8.142</b><span>Lei Orgânica da Saúde e participação da comunidade na gestão do SUS, por meio de conselhos e conferências.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">1988</span><span class="t"><b>Constituição Federal <span class="vid">▶ Parte I</span></b><span>Arts. 196 a 198: saúde como direito de todos e dever do Estado, relevância pública das ações e serviços de saúde e participação da comunidade no SUS (art. 198, III).</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">1990</span><span class="t"><b>Lei nº 8.080 (Lei Orgânica da Saúde) <span class="vid">▶ Parte I</span></b><span>Inicia a regulamentação do SUS, com a participação da população na gestão, no controle e na fiscalização dos serviços.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">1990</span><span class="t"><b>Lei nº 8.142</b><span>Participação da comunidade na gestão do SUS, por meio de conselhos e conferências de saúde.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">1998</span><span class="t"><b>Emenda Constitucional nº 19 <span class="vid">▶ Parte I</span></b><span>Dá nova redação ao art. 37, §3º, da Constituição: a lei deve disciplinar a participação do usuário na administração pública, em especial as reclamações sobre os serviços. É a base constitucional da ouvidoria pública.</span></span></div>
       <div class="ev" style="--c:var(--mg)"><span class="y">2004</span><span class="t"><b>Lei estadual nº 15.298</b><span>Cria a Ouvidoria-Geral do Estado de Minas Gerais.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2006</span><span class="t"><b>Portaria GM/MS nº 399 (Pacto pela Saúde)</b><span>Prevê o apoio à implantação de ouvidorias nos estados e municípios.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2007</span><span class="t"><b>Portaria GM/MS nº 3.027 (ParticipaSUS)</b><span>Inclui as ouvidorias na Política Nacional de Gestão Estratégica e Participativa do SUS. Hoje consolidada na Portaria de Consolidação nº 2/2017.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2011</span><span class="t"><b>Lei nº 12.527 (LAI)</b><span>Acesso à informação pública. Em Minas Gerais, regulamentada pelo Decreto nº 45.969/2012.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2017</span><span class="t"><b>Lei nº 13.460</b><span>Código de Defesa do Usuário do Serviço Público.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2017</span><span class="t"><b>Portaria de Consolidação GM/MS nº 1</b><span>Organização e funcionamento do SUS, com diretrizes para as ouvidorias (art. 113).</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2006</span><span class="t"><b>Portaria GM/MS nº 399 (Pacto pela Saúde) <span class="vid">▶ Parte I</span></b><span>No eixo Participação e Controle Social, prevê o apoio à implantação e implementação de ouvidorias nos estados e municípios.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2007</span><span class="t"><b>Portaria GM/MS nº 3.027 (ParticipaSUS) <span class="vid">▶ Parte I</span></b><span>Política Nacional de Gestão Estratégica e Participativa: as ouvidorias como canal direto entre usuários e gestão, para subsidiar a política de saúde e o controle social. Hoje consolidada na Portaria de Consolidação nº 2/2017.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2009</span><span class="t"><b>Portaria GM/MS nº 1.820 (Carta dos Direitos dos Usuários da Saúde) <span class="vid">▶ Parte I</span></b><span>Art. 5º, XI: direito de se expressar e ser ouvido nas queixas, denúncias, necessidades e sugestões, por meio das ouvidorias, com privacidade, sigilo e confidencialidade.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2011</span><span class="t"><b>Decreto federal nº 7.508 <span class="vid">▶ Parte I</span></b><span>Regulamenta a Lei 8.080/1990 e determina que a gestão do SUS apure, de forma permanente, as necessidades e a satisfação do usuário (ouvidoria ativa).</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2011</span><span class="t"><b>Lei nº 12.527 (LAI) <span class="vid">▶ Parte I</span></b><span>Acesso à informação como direito fundamental. O art. 31 protege as informações pessoais do manifestante. Em Minas Gerais, regulamentada pelo Decreto nº 45.969/2012.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2014</span><span class="t"><b>Portaria GM/MS nº 2.416 <span class="vid">▶ Parte II</span></b><span>Diretrizes para a organização e o funcionamento das ouvidorias do SUS: defesa do direito à saúde, objetividade e imparcialidade, qualidade e rapidez das respostas, sigilo da fonte e apoio à gestão.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2017</span><span class="t"><b>Lei nº 13.460 <span class="vid">▶ Parte II</span></b><span>Marco legal das ouvidorias públicas: direitos do usuário, tipos de manifestação, atribuições das ouvidorias (art. 13), relatório anual de gestão (art. 14) e resposta em até 30 dias, prorrogáveis por mais 30.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2017</span><span class="t"><b>Portaria de Consolidação GM/MS nº 1</b><span>Consolida normas sobre os direitos dos usuários e o funcionamento do SUS, incluindo as diretrizes das ouvidorias do SUS (art. 113).</span></span></div>
       <div class="ev" style="--c:var(--seos)"><span class="y">2017</span><span class="t"><b>Deliberação CIB-SUS/MG nº 2.471 e Resolução Conjunta SES/OGE nº 215</b><span>Instituem e regulamentam o SEOS/MG.</span></span></div>
       <div class="ev old" style="--c:var(--old)"><span class="y">2018</span><span class="t"><b>Decreto estadual nº 47.529</b><span>Regulamentava a Lei 13.460/2017 no Executivo estadual. Revogado em 2025.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2018</span><span class="t"><b>Lei nº 13.709 (LGPD)</b><span>Proteção de dados pessoais, incluindo os dados sensíveis de saúde.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2018</span><span class="t"><b>Decreto federal nº 9.492</b><span>Regulamenta a Lei 13.460/2017 no Executivo federal, onde está a Ouvidoria-Geral do SUS.</span></span></div>
-      <div class="ev" style="--c:var(--fed)"><span class="y">2019</span><span class="t"><b>Decreto federal nº 10.153</b><span>Salvaguardas de proteção à identidade dos denunciantes.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2018</span><span class="t"><b>Lei nº 13.709 (LGPD) <span class="vid">▶ Parte II</span></b><span>Proteção de dados pessoais. Dados de saúde são dados pessoais sensíveis (art. 5º, II): o operador do sistema responde pelo cuidado com eles.</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2018</span><span class="t"><b>Decreto federal nº 9.492 <span class="vid">▶ Parte II</span></b><span>Regulamenta a Lei 13.460/2017 no Executivo federal. Define o tratamento de cada tipo de manifestação e a comunicação de irregularidade (manifestação anônima).</span></span></div>
+      <div class="ev" style="--c:var(--fed)"><span class="y">2019</span><span class="t"><b>Decreto federal nº 10.153 <span class="vid">▶ Parte II</span></b><span>Salvaguardas de proteção à identidade dos denunciantes, com a pseudonimização dos dados de quem denuncia.</span></span></div>
       <div class="ev" style="--c:var(--fed)"><span class="y">2020</span><span class="t"><b>Portaria nº 729</b><span>Consolida as normas do Sistema OuvidorSUS (Título III).</span></span></div>
       <div class="ev" style="--c:var(--mg)"><span class="y">2023</span><span class="t"><b>Decreto estadual nº 48.613</b><span>Organização da Ouvidoria-Geral do Estado.</span></span></div>
       <div class="ev" style="--c:var(--mg)"><span class="y">2025</span><span class="t"><b>Decreto estadual nº 49.053</b><span>Nova regulamentação da Lei 13.460/2017 no Executivo estadual. Revoga o Decreto 47.529/2018.</span></span></div>
@@ -110,19 +141,23 @@ th:last-child,td:last-child{width:96px}
     <div class="tbl"><table>
       <thead><tr><th>Norma</th><th>Do que trata</th><th>Ponto principal para a ouvidoria</th><th>Esfera</th></tr></thead>
       <tbody>
-        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal, 1988</a></td><td>Art. 37, §3º, e arts. 196 a 198</td><td>Base da participação do usuário e das reclamações sobre os serviços públicos, e da participação da comunidade no SUS.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
-        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/leis/l8080.htm" target="_blank" rel="noopener">Lei nº 8.080/1990</a></td><td>Condições para a promoção, proteção e recuperação da saúde e funcionamento dos serviços (Lei Orgânica da Saúde)</td><td>Participação da comunidade como princípio do SUS.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal, 1988</a></td><td>Arts. 196 a 198 (saúde) e art. 37, §3º (participação do usuário)</td><td>Saúde como direito de todos e participação da comunidade no SUS (art. 198, III), base das ouvidorias do SUS.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/leis/l8080.htm" target="_blank" rel="noopener">Lei nº 8.080/1990</a></td><td>Condições para a promoção, proteção e recuperação da saúde e funcionamento dos serviços (Lei Orgânica da Saúde)</td><td>Participação da população na gestão, no controle e na fiscalização dos serviços como princípio do SUS.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/leis/l8142.htm" target="_blank" rel="noopener">Lei nº 8.142/1990</a></td><td>Participação da comunidade na gestão do SUS e transferências de recursos</td><td>Conselhos e conferências de saúde: a ouvidoria se articula com esse controle social.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc19.htm" target="_blank" rel="noopener">Emenda Constitucional nº 19/1998</a></td><td>Reforma administrativa; nova redação do art. 37, §3º, da Constituição</td><td>Base constitucional da ouvidoria pública: a lei deve disciplinar a participação do usuário e as reclamações sobre os serviços.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n"><a href="https://www.almg.gov.br/legislacao-mineira/texto/LEI/15298/2004/" target="_blank" rel="noopener">Lei estadual nº 15.298/2004</a></td><td>Cria a Ouvidoria-Geral do Estado de Minas Gerais</td><td>Cria a OGE, que coordena a rede pela sua Ouvidoria de Saúde.</td><td><span class="tag" style="--c:var(--mg)">Estadual</span></td></tr>
         <tr><td class="n">Portaria GM/MS nº 399/2006</td><td>Divulga o Pacto pela Saúde 2006 e aprova suas diretrizes operacionais</td><td>Apoio à implantação de ouvidorias em estados e municípios.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
-        <tr><td class="n">Portaria GM/MS nº 3.027/2007</td><td>Política Nacional de Gestão Estratégica e Participativa no SUS (ParticipaSUS); hoje consolidada na Portaria de Consolidação nº 2/2017</td><td>Ouvidoria como forma de fortalecer a gestão estratégica e participativa.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n">Portaria GM/MS nº 3.027/2007</td><td>Política Nacional de Gestão Estratégica e Participativa no SUS (ParticipaSUS); hoje consolidada na Portaria de Consolidação nº 2/2017</td><td>Ouvidoria como canal direto entre usuários e gestão, para subsidiar a política de saúde e o controle social.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2009/prt1820_13_08_2009.html" target="_blank" rel="noopener">Portaria GM/MS nº 1.820/2009</a></td><td>Carta dos Direitos dos Usuários da Saúde</td><td>Art. 5º, XI: direito de se expressar e ser ouvido pelas ouvidorias, com privacidade, sigilo e confidencialidade.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/decreto/d7508.htm" target="_blank" rel="noopener">Decreto federal nº 7.508/2011</a></td><td>Regulamenta a Lei 8.080/1990</td><td>Apuração permanente das necessidades e da satisfação do usuário: a ouvidoria ativa, que vai até o usuário.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm" target="_blank" rel="noopener">Lei nº 12.527/2011 (LAI)</a></td><td>Regula o acesso a informações públicas</td><td>Pedidos de informação pela LAI seguem o e-SIC. O art. 31 protege informações pessoais, incluindo a identidade do manifestante.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
-        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm" target="_blank" rel="noopener">Lei nº 13.460/2017</a></td><td>Participação, proteção e defesa dos direitos do usuário dos serviços públicos</td><td>Direitos do usuário, atribuições das ouvidorias (art. 13) e resposta em até 30 dias, prorrogáveis por mais 30.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2014/prt2416_07_11_2014.html" target="_blank" rel="noopener">Portaria GM/MS nº 2.416/2014</a></td><td>Diretrizes para a organização e o funcionamento dos serviços de ouvidoria do SUS</td><td>Objetivos e diretrizes das ouvidorias do SUS: imparcialidade, qualidade e rapidez das respostas, sigilo da fonte e apoio à gestão.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm" target="_blank" rel="noopener">Lei nº 13.460/2017</a></td><td>Participação, proteção e defesa dos direitos do usuário dos serviços públicos</td><td>Marco legal das ouvidorias públicas: tipos de manifestação (reclamação, denúncia, sugestão, elogio e solicitação), atribuições das ouvidorias (art. 13), relatório anual de gestão (art. 14) e resposta em até 30 dias, prorrogáveis por mais 30.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n">Portaria de Consolidação GM/MS nº 1/2017</td><td>Consolidação das normas sobre os direitos e deveres dos usuários da saúde, a organização e o funcionamento do SUS</td><td>Art. 113: diretrizes nacionais para as ouvidorias do SUS.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n">Deliberação CIB-SUS/MG nº 2.471/2017 e Resolução Conjunta SES/OGE nº 215/2017</td><td>Instituem e regulamentam o Sistema Estadual de Ouvidorias do SUS</td><td>Criação do SEOS/MG: componentes da rede, papéis e trabalho em rede.</td><td><span class="tag" style="--c:var(--seos)">SEOS/MG</span></td></tr>
-        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei nº 13.709/2018 (LGPD)</a></td><td>Proteção de dados pessoais</td><td>Dados de saúde são sensíveis: tramitar só pelo sistema oficial, com o mínimo de dados necessário.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
-        <tr><td class="n"><a href="http://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Decreto/D9492.htm" target="_blank" rel="noopener">Decreto federal nº 9.492/2018</a></td><td>Regulamenta a Lei 13.460/2017 no Executivo federal e institui o Sistema de Ouvidoria do Poder Executivo federal</td><td>Regras que a Ouvidoria-Geral do SUS (Ministério da Saúde) segue.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
-        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D10153.htm" target="_blank" rel="noopener">Decreto federal nº 10.153/2019</a></td><td>Salvaguardas de proteção à identidade dos denunciantes de ilícitos e irregularidades</td><td>Sigilo da identidade de quem denuncia na esfera federal.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei nº 13.709/2018 (LGPD)</a></td><td>Proteção de dados pessoais</td><td>Dados de saúde são dados pessoais sensíveis (art. 5º, II): tramitar só pelo sistema oficial, com o mínimo necessário e com responsabilidade de quem opera o sistema.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="http://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Decreto/D9492.htm" target="_blank" rel="noopener">Decreto federal nº 9.492/2018</a></td><td>Regulamenta a Lei 13.460/2017 no Executivo federal e institui o Sistema de Ouvidoria do Poder Executivo federal</td><td>Tratamento de cada tipo de manifestação e comunicação de irregularidade: manifestação anônima, apurada se houver elementos mínimos, sem resposta ao autor.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
+        <tr><td class="n"><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D10153.htm" target="_blank" rel="noopener">Decreto federal nº 10.153/2019</a></td><td>Salvaguardas de proteção à identidade dos denunciantes de ilícitos e irregularidades</td><td>Sigilo e pseudonimização dos dados de identificação de quem denuncia.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n">Portaria nº 729/2020</td><td>Consolida as normas do Sistema OuvidorSUS (Título III)</td><td>Regras de uso do sistema OuvidorSUS, usado por toda a rede.</td><td><span class="tag" style="--c:var(--fed)">Federal</span></td></tr>
         <tr><td class="n"><a href="https://www.almg.gov.br/legislacao-mineira/texto/DEC/47529/2018/?cons=1" target="_blank" rel="noopener">Decreto estadual nº 47.529/2018</a></td><td>Regulamentava a Lei 13.460/2017 no Executivo estadual</td><td><span class="status-old">Revogado</span> pelo art. 19 do Decreto nº 49.053/2025. Ainda citado na Cartilha SEOS/MG.</td><td><span class="tag" style="--c:var(--old)">Revogada</span></td></tr>
         <tr><td class="n"><a href="https://www.almg.gov.br/legislacao-mineira/texto/DEC/48613/2023/" target="_blank" rel="noopener">Decreto estadual nº 48.613/2023</a></td><td>Organização da Ouvidoria-Geral do Estado</td><td>Estrutura e competências da OGE, incluindo a Ouvidoria de Saúde.</td><td><span class="tag" style="--c:var(--mg)">Estadual</span></td></tr>
@@ -132,6 +167,18 @@ th:last-child,td:last-child{width:96px}
         <tr><td class="n"><a href="../../img/SEI_144529011_Nota_Tecnica_2_OuvidorSUS.pdf" target="_blank" rel="noopener">Nota Técnica nº 2/OGE/OUSAU/2026</a></td><td>Tramitação das manifestações de saúde do SEOS/MG pelo OuvidorSUS</td><td>Uso obrigatório do OuvidorSUS e cadastro dos pontos de resposta, sem e-mail ou aplicativos de mensagem.</td><td><span class="tag" style="--c:var(--seos)">SEOS/MG</span></td></tr>
       </tbody>
     </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Destaque da videoaula · Parte II</div>
+    <h2>Normas que embasam a configuração do OuvidorSUS</h2>
+    <div class="cfg">
+      <div><b>Lei nº 12.527/2011 (LAI)</b>Sigilo dos dados pessoais dos manifestantes.</div>
+      <div><b>Lei nº 13.460/2017</b>Tipos de manifestação e prazos de resposta.</div>
+      <div><b>Decreto nº 9.492/2018</b>Regulamentação da Lei 13.460 e manifestação anônima como comunicação de irregularidade.</div>
+      <div><b>Lei nº 13.709/2018 (LGPD)</b>Proteção de dados pessoais e sensíveis e responsabilidade do operador do sistema.</div>
+      <div><b>Decreto nº 10.153/2019</b>Pseudonimização dos dados do denunciante.</div>
+    </div>
   </section>
 
   <section>
@@ -164,11 +211,20 @@ th:last-child,td:last-child{width:96px}
       <li>Pacto pela Saúde e ParticipaSUS: Portarias GM/MS nº 399/2006 e nº 3.027/2007.</li>
       <li>Normas federais da ouvidoria do SUS: página de Legislação da Ouvidoria-Geral do SUS (gov.br/saude).</li>
       <li>Resolução Conjunta SES/OGE nº 498/2025 e normas do SEOS/MG: referências da Nota Técnica nº 2/OGE/OUSAU/2026.</li>
-      <li>Videoaula 1 · Ouvidorias do SUS (Ministério da Saúde) e Cartilha SEOS/MG.</li>
+      <li>Videoaula Legislação e Bases Normativas, Partes I e II (Sistema OuvidorSUS, Ministério da Saúde); Videoaula 1 · Ouvidorias do SUS; Cartilha SEOS/MG.</li>
     </ul>
   </section>
   <div class="back-bottom"><a class="back" href="../index.html" onclick="return voltar(event)">← Voltar à trilha</a></div>
 </main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Infográfico ampliado">
+  <div class="lb-bar">
+    <button type="button" class="pri" id="lbClose">← Voltar à linha do tempo</button>
+    <span class="sp"></span>
+    <button type="button" id="lbOut" aria-label="Diminuir zoom">−</button><span class="lvl" id="lbLvl">100%</span><button type="button" id="lbIn" aria-label="Aumentar zoom">+</button>
+    <button type="button" id="lbFit">Ajustar à tela</button>
+  </div>
+  <div class="lb-view" id="lbView"><img id="lbImg" src="infografico-evolucao-normativa.jpg" alt="Infográfico da evolução normativa do SEOS/MG" draggable="false"></div>
+</div>
 <script>
 /* No site SEOS/MG volta para a página das trilhas; na prévia, para o índice da trilha. Se o quadro abriu em nova aba, fecha a aba. */
 function voltar(ev){
@@ -176,6 +232,33 @@ function voltar(ev){
   if(location.hostname.endsWith("github.io")){ ev.preventDefault(); location.href="/seos/Trilhas"; return false; }
   return true;
 }
+
+/* Visualizador do infográfico: zoom, arrastar e voltar à linha do tempo */
+(function(){
+  const lb=document.getElementById("lb"), view=document.getElementById("lbView"), img=document.getElementById("lbImg"), lvl=document.getElementById("lbLvl");
+  const W=1671; let z=1, fit=1, lastY=0;
+  const apply=(cx,cy)=>{ const r=view.getBoundingClientRect(); const ox=(cx??r.width/2), oy=(cy??r.height/2);
+    const fx=(view.scrollLeft+ox)/img.width||0, fy=(view.scrollTop+oy)/img.height||0;
+    img.style.width=Math.round(W*z)+"px"; lvl.textContent=Math.round(z/fit*100)+"%";
+    view.scrollLeft=fx*img.width-ox; view.scrollTop=fy*img.height-oy;
+    img.style.marginTop=Math.max(0,(view.clientHeight-img.height)/2)+"px"; };
+  const doFit=()=>{ fit=Math.min(view.clientWidth/W,(view.clientHeight)/(W*941/1671)); z=fit; apply(); };
+  const open=()=>{ lastY=window.scrollY; lb.classList.add("open"); document.body.style.overflow="hidden"; requestAnimationFrame(()=>{ doFit(); z=fit*1.8; apply(); }); try{ history.pushState({lb:1},""); }catch(e){} document.getElementById("lbClose").focus(); };
+  const close=(fromPop)=>{ if(!lb.classList.contains("open")) return; lb.classList.remove("open"); document.body.style.overflow=""; window.scrollTo(0,lastY); document.getElementById("figBtn").focus(); if(!fromPop){ try{ if(history.state&&history.state.lb) history.back(); }catch(e){} } };
+  document.getElementById("figBtn").addEventListener("click",open);
+  document.getElementById("lbClose").addEventListener("click",()=>close(false));
+  document.getElementById("lbIn").addEventListener("click",()=>{ z=Math.min(z*1.35,fit*5); apply(); });
+  document.getElementById("lbOut").addEventListener("click",()=>{ z=Math.max(z/1.35,fit); apply(); });
+  document.getElementById("lbFit").addEventListener("click",doFit);
+  window.addEventListener("popstate",()=>close(true));
+  document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="Escape") close(false); if(e.key==="+"||e.key==="=") document.getElementById("lbIn").click(); if(e.key==="-") document.getElementById("lbOut").click(); });
+  view.addEventListener("wheel",e=>{ if(!e.ctrlKey&&!e.metaKey) return; e.preventDefault(); const r=view.getBoundingClientRect(); z=e.deltaY<0?Math.min(z*1.15,fit*5):Math.max(z/1.15,fit); apply(e.clientX-r.left,e.clientY-r.top); },{passive:false});
+  let drag=null, moved=false;
+  view.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,l:view.scrollLeft,t:view.scrollTop}; moved=false; view.classList.add("drag"); view.setPointerCapture(e.pointerId); });
+  view.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; view.scrollLeft=drag.l-dx; view.scrollTop=drag.t-dy; });
+  view.addEventListener("pointerup",e=>{ view.classList.remove("drag"); const r=view.getBoundingClientRect(); if(drag&&!moved&&e.target===img){ z = z<fit*1.5? fit*2.2 : fit; apply(e.clientX-r.left,e.clientY-r.top); } drag=null; });
+  window.addEventListener("resize",()=>{ if(lb.classList.contains("open")){ const rel=z/fit; doFit(); z=fit*rel; apply(); } });
+})();
 </script>
 </body>
 </html>
