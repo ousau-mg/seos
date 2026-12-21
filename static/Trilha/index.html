@@ -71,28 +71,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 .sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
 
 /* boas-vindas */
-.welcome{display:grid;gap:20px;text-align:center;justify-items:center}
-.welcome .eyebrow{margin-bottom:4px}
-.welcome h1{max-width:24ch}
-.welcome-text{
-  display:grid;
-  gap:14px;
-  width:100%;
-  font-size:1.03rem;
-  line-height:1.72;
-  text-align:justify;
-  text-align-last:center;
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:22px 28px;
-}
-.welcome-text .hello{font-size:1.2rem;font-weight:700;color:var(--accent-ink);text-align:center}
-.welcome-text .cta{font-size:1.12rem;font-weight:700;color:var(--ink);text-align:center}
-.welcome-unified{background:var(--surface);border:1px solid var(--line);padding:24px 28px}
-.welcome-divider{border-top:1px dashed var(--line);margin:4px 0}
-.paths{width:100%;text-align:left}
-.bib-jump{width:100%;text-align:left}
+.welcome{display:grid;gap:18px}
+.welcome-text{display:grid;gap:12px;max-width:78ch;font-size:1.02rem;line-height:1.65;text-align:left}
+.welcome-text .hello{font-size:1.15rem;font-weight:700;color:var(--accent-ink)}
+.welcome-text .cta{font-size:1.1rem;font-weight:700;color:var(--ink)}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .path-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .path-card h2{font-size:1.1rem;color:var(--c)}
@@ -328,13 +310,14 @@ footer ul{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}
   <div class="wrap welcome">
     <div class="eyebrow">SEOS/MG · Trilhas de aprendizagem</div>
     <h1>Trilhas de Aprendizagem em Ouvidoria do SUS</h1>
-    <div class="welcome-text welcome-unified">
+    <div class="welcome-text">
       <p class="hello">Olá! Que bom ter você aqui.</p>
       <p>Ter uma ouvidoria do SUS é garantir que o cidadão seja ouvido perto de onde é atendido, cada manifestação traz uma informação valiosa para melhorar os serviços e orientar as decisões da gestão local.</p>
       <p>Esta trilha vai apoiar você em dois momentos. Primeiro, na implantação da ouvidoria no município, para que ela tenha estrutura e esteja conectada à rede estadual. Depois, no dia a dia da tramitação das manifestações, para que você saiba acolher, tratar e responder cada uma com segurança, qualidade e dentro do prazo.</p>
       <p>Se o seu município ainda não tem ouvidoria própria, ele já faz parte da rede: as manifestações chegam pela ouvidoria regional, e a sua equipe responde como ponto de resposta.</p>
       <p>Vamos fazer esse caminho juntos, passo a passo. Todos começam pelo mesmo ponto: entender o que é a Ouvidoria do SUS, quais normas orientam o nosso trabalho e como a rede funciona no estado. Depois, cada um segue o percurso da sua função.</p>
-      <div class="welcome-divider" aria-hidden="true"></div>
+    </div>
+    <div class="welcome-text">
       <p>Em cada etapa, é indicado o que ler e assistir, proposta uma atividade prática e, ao final, verifica-se o que foi aprendido. Você pode seguir no seu ritmo e voltar aos materiais sempre que precisar.</p>
       <p class="cta">Escolha o seu percurso e vamos começar?</p>
     </div>
@@ -651,7 +634,6 @@ document.addEventListener("click", ev=>{
       <div class="code">Código de controle: ${certCode(st,k)} · Documento emitido pelo próprio participante na Trilha SEOS/MG</div></div>`, true);
     setTimeout(()=>{ if(confirm("Certificado aberto para impressão. Este computador é compartilhado? Clique em OK para apagar seus dados agora, ou em Cancelar para mantê-los.")){ try{ localStorage.removeItem(LS_KEY); }catch(e){} location.reload(); } }, 1500); return; }
 });
-
 </script>
 <script>
 /* =========================================================================
@@ -668,7 +650,12 @@ const M = {
   /* Wiki OuvidorSUS (os itens individuais ficam na página principal da Wiki) */
   v_aula1:{t:"Videoaula 1: Ouvidorias do SUS",k:"Vídeo",src:"Ministério da Saúde · Sistema OuvidorSUS",u:"../img/videoaula-1-ouvidorias-do-sus.mp4",video:true,s:"ok"},
   v_aula2:{t:"Videoaula 2: Competências das ouvidorias do SUS",k:"Vídeo",src:"SEOS/MG · baseada na Cartilha SEOS/MG, p. 4 a 6",u:"../img/videoaula-2-competencias-ouvidorias-sus.mp4",vtt:"../img/videoaula-2-competencias-ouvidorias-sus.vtt",video:true,s:"ok"},
-  v_leg:{t:"Videoaula: Legislação e Bases Normativas",k:"Vídeo",src:"Wiki OuvidorSUS",u:W,s:"ok"},
+  v_leg1:{t:"Videoaula: Legislação e Bases Normativas · Parte I (Constituição de 1988 à Lei de Acesso à Informação)",k:"Vídeo",src:"Sistema OuvidorSUS · Ministério da Saúde",u:"../img/videoaula-legislacao-parte-1.mp4",video:true,s:"ok"},
+  v_leg2:{t:"Videoaula: Legislação e Bases Normativas · Parte II (Portaria 2.416/2014 ao Decreto 10.153/2019)",k:"Vídeo",src:"Sistema OuvidorSUS · Ministério da Saúde",u:"../img/videoaula-legislacao-parte-2.mp4",video:true,s:"ok"},
+  ec19:{t:"Emenda Constitucional nº 19/1998 (nova redação do art. 37, §3º, da Constituição)",k:"Norma",src:"Planalto",u:"https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc19.htm",s:"ok"},
+  p1820:{t:"Portaria GM/MS nº 1.820/2009 (Carta dos Direitos dos Usuários da Saúde)",k:"Norma",src:"Ministério da Saúde · BVS",u:"https://bvsms.saude.gov.br/bvs/saudelegis/gm/2009/prt1820_13_08_2009.html",s:"ok"},
+  d7508:{t:"Decreto federal nº 7.508/2011 (regulamenta a Lei 8.080/1990)",k:"Norma",src:"Planalto",u:"https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/decreto/d7508.htm",s:"ok"},
+  p2416:{t:"Portaria GM/MS nº 2.416/2014 (diretrizes para a organização e o funcionamento das ouvidorias do SUS)",k:"Norma",src:"Ministério da Saúde · BVS",u:"https://bvsms.saude.gov.br/bvs/saudelegis/gm/2014/prt2416_07_11_2014.html",s:"ok"},
   v_visao:{t:"Videoaula: Visão Geral do Sistema",k:"Vídeo",src:"Wiki OuvidorSUS",u:W,s:"ok"},
   v_perfis:{t:"Videoaula: Conheça os Perfis do Sistema",k:"Vídeo",src:"Wiki OuvidorSUS",u:W,s:"ok"},
   v_admin:{t:"Videoaula: Menu Administração (exclusivo do perfil Ouvidor)",k:"Vídeo",src:"Wiki OuvidorSUS",u:W,s:"ok"},
@@ -738,7 +725,7 @@ const M = {
   v_aula3:{t:"Videoaula 3: Quem é quem no SEOS/MG: atores da rede e perfis de acesso ao OuvidorSUS",k:"Vídeo",src:"SEOS/MG · baseada na Cartilha SEOS/MG, p. 10 e 11, e no texto Perfis de acesso ao OuvidorSUS",u:"../img/videoaula-3-atores-seos-perfis-ouvidorsus.mp4",vtt:"../img/videoaula-3-atores-seos-perfis-ouvidorsus.vtt",video:true,s:"ok"},
   p_tram:{t:"Infográfico: como uma manifestação circula no SEOS/MG",k:"Infográfico",src:"Adaptado da Cartilha SEOS/MG, p. 15",u:"../img/infografico-tramitacao.html",img:"../img/infografico-tramitacao.jpg",alt:"Fluxograma da tramitação das manifestações no SEOS/MG",s:"ok"},
   /* A produzir */
-  p_quadro:{t:"Quadro-síntese das normas do SEOS/MG, com linha do tempo",k:"Quadro-síntese",src:"SEOS/MG",u:"../img/quadro-sintese-normas.html",img:"../img/quadro-sintese-normas.jpg",alt:"Infográfico da evolução normativa do SEOS/MG de 1988 a 2026",s:"ok"},
+  p_quadro:{t:"Quadro-síntese das normas do SEOS/MG: infográfico ampliável, linha do tempo e o que cada norma significa para a ouvidoria",k:"Quadro-síntese",src:"SEOS/MG",u:"../img/quadro-sintese-normas.html",img:"../img/infografico-evolucao-normativa.jpg",alt:"Infográfico da evolução normativa do SEOS/MG de 1988 a 2026. Clique para abrir o quadro-síntese",s:"ok"},
   p_cart:{t:"Cartilha SEOS atualizada ao Decreto 49.053/2025",k:"Cartilha",src:"Atualizar",u:"",s:"adapt",pr:1,d:"Revisar prazos, anonimato, denúncias, sobrestamento (art. 12) e reconsideração (art. 11, §6º)."},
   p_nt:{t:"NT sobre complementação de informações no OuvidorSUS",k:"NT",src:"A produzir",u:"",s:"todo",pr:1,d:"Define como cumprir o art. 7º do Decreto 49.053/2025 quando o sistema não oferece pedido de complementação."},
   p_impl:{t:"Guia de implantação da Ouvidoria Municipal do SUS em MG",k:"Guia",src:"A produzir",u:"",s:"todo",pr:1,d:"Estrutura mínima, perfil do ouvidor, canais, vínculo com a Ouvidoria Regional, adesão ao OuvidorSUS e cadastro dos pontos de resposta. A Cartilha SEOS não traz requisitos de implantação."},
@@ -757,7 +744,7 @@ const M = {
 
 const COMMON = [
   {n:"C1",common:true,t:"O que é a Ouvidoria do SUS e o que ela não faz",o:"Entender a importância e a necessidade legal de implantação da ouvidoria, seu papel como instrumento de participação e de gestão e os limites de competência.",h:2,f:"EaD autoinstrucional",noBox:true,m:["v_aula1","v_aula2","cartilha","#Material complementar","manual_ms"],p:"Exercício “É ou não é competência da ouvidoria?”: classifique 11 situações (LAI, crime, serviço privado, outro ente). Ele está no teste ao final do núcleo comum.",e:"Teste do núcleo comum, parte 1"},
-  {n:"C2",common:true,t:"Base legal da ouvidoria do SUS em Minas Gerais – Parte I",o:"Conhecer as normas que regem manifestações, prazos e direitos do usuário, nas esferas federal e estadual.",h:2,f:"EaD autoinstrucional",noBox:true,m:["v_leg","p_quadro","#Material complementar","cf88","l8080","l8142","l15298","p399","p3027","lai","lei","prc1","del","d47529","lgpd","d9492","d10153","p729","d48613","dec","r498","rogecge","nt2"],p:"Associe cada norma ao seu ponto principal para a ouvidoria. A atividade está no teste ao final do núcleo comum.",e:"Teste do núcleo comum, parte 2"},
+  {n:"C2",common:true,t:"Base legal da ouvidoria do SUS em Minas Gerais – Parte I",o:"Conhecer as normas que regem manifestações, prazos e direitos do usuário, nas esferas federal e estadual.",h:2,f:"EaD autoinstrucional",noBox:true,m:["v_leg1","v_leg2","p_quadro","#Material complementar · normas em ordem cronológica","cf88","l8080","l8142","ec19","l15298","p399","p3027","p1820","d7508","lai","p2416","lei","prc1","del","d47529","lgpd","d9492","d10153","p729","d48613","dec","r498","rogecge","nt2"],p:"Associe cada norma ao seu ponto principal para a ouvidoria. A atividade está no teste ao final do núcleo comum.",e:"Teste do núcleo comum, parte 2"},
   {n:"C3",common:true,t:"O SEOS/MG: estrutura, papéis e fluxo em rede",o:"Saber quem é quem na rede (OGE, ouvidorias regionais, municipais, institucionais e de prestadores) e como uma manifestação circula.",h:2,f:"EaD com videoaula",noBox:true,m:["v_seos","v_aula3","cartilha","p_tram"],p:"Associe cada ator do SEOS/MG e cada perfil do OuvidorSUS à sua responsabilidade. A atividade está no teste do núcleo comum.",e:"Teste do núcleo comum, parte 3"},
   {n:"CT",common:true,test:true,t:"Teste do núcleo comum",o:"Hora de verificar o que você aprendeu nos módulos C1 a C3. Responda no seu ritmo: cada resposta mostra na hora se você acertou e por quê.",h:0.5,f:"Teste online",m:["m_faq"],p:"",e:"Acertar pelo menos 80% das questões de cada parte"}
 ];
@@ -798,7 +785,7 @@ const MATCH_C2 = {
     {n:"Portaria GM/MS nº 399/2006",em:"Divulga o Pacto pela Saúde 2006 e aprova suas diretrizes operacionais.",a:"a",fb:"O Pacto pela Saúde prevê o apoio à implantação e implementação de ouvidorias nos estados e municípios."},
     {n:"Lei nº 12.527/2011 (LAI)",em:"Regula o acesso a informações públicas.",a:"e",fb:"A LAI trata dos pedidos de acesso à informação (em Minas, pelo e-SIC) e, no art. 31, protege informações pessoais."},
     {n:"Lei nº 13.460/2017",em:"Dispõe sobre participação, proteção e defesa dos direitos do usuário dos serviços públicos.",a:"d",fb:"É o Código de Defesa do Usuário do Serviço Público: define direitos, as atribuições das ouvidorias e o prazo de 30 dias, prorrogáveis por mais 30."},
-    {n:"Portaria de Consolidação GM/MS nº 1/2017, art. 113",em:"Consolida as normas sobre a organização e o funcionamento do SUS.",a:"k",fb:"O art. 113 reúne as diretrizes nacionais para as ouvidorias do SUS."},
+    {n:"Portaria GM/MS nº 2.416/2014",em:"Estabelece diretrizes para a organização e o funcionamento dos serviços de ouvidoria do SUS.",a:"k",fb:"A Portaria 2.416/2014 define os objetivos e as diretrizes das ouvidorias do SUS, como imparcialidade, qualidade das respostas e sigilo da fonte. Foi apresentada na Parte II da videoaula."},
     {n:"Deliberação CIB-SUS/MG nº 2.471/2017 e Resolução Conjunta SES/OGE nº 215/2017",em:"Instituem e regulamentam o Sistema Estadual de Ouvidorias do SUS.",a:"c",fb:"São as normas que criam o SEOS/MG e definem seus componentes e papéis."},
     {n:"Lei nº 13.709/2018 (LGPD)",em:"Dispõe sobre a proteção de dados pessoais.",a:"g",fb:"Dados de saúde são dados sensíveis. A LGPD exige que circulem só por canais seguros e na medida do necessário."},
     {n:"Decreto estadual nº 49.053/2025",em:"Regulamenta os capítulos III a VI da Lei 13.460/2017 no Executivo de Minas Gerais.",a:"h",fb:"O decreto mantém os prazos, cria o pedido de reconsideração em até 60 dias e trata dos conselhos de usuários. Revogou o Decreto 47.529/2018."},
@@ -806,6 +793,15 @@ const MATCH_C2 = {
     {n:"Nota Técnica nº 2/OGE/OUSAU/2026",em:"Orienta a tramitação das manifestações de saúde do SEOS/MG pelo OuvidorSUS.",a:"j",fb:"Torna obrigatório o uso do OuvidorSUS e o cadastro dos pontos de resposta, no lugar de e-mails e aplicativos de mensagem."}
   ]
 };
+
+/* Parte 2: cada opção só pode ser usada uma vez */
+function updUnique(part){
+  const sels=[...part.querySelectorAll(".m-sel")]; const used=new Set(sels.map(x=>x.value).filter(Boolean));
+  sels.forEach(sel=>{ [...sel.options].forEach(o=>{ if(!o.value) return; const taken=used.has(o.value)&&sel.value!==o.value; o.disabled=taken; o.hidden=taken; }); });
+  const c=part.querySelector(".u-count"); if(c) c.textContent=`${used.size} de ${sels.length} normas associadas`;
+}
+document.addEventListener("change",ev=>{ const part=ev.target.closest("[data-unique]"); if(part&&ev.target.matches(".m-sel")) updUnique(part); });
+document.addEventListener("click",ev=>{ const b=ev.target.closest(".m-reset"); const part=b&&b.closest("[data-unique]"); if(part) setTimeout(()=>updUnique(part),0); });
 /* Teste do núcleo comum · Parte 3 (módulo C3): associar responsabilidade e ator (rede SEOS/MG e perfis do OuvidorSUS) */
 const MATCH_C3 = {
   ph:"Escolha o ator",
@@ -882,10 +878,10 @@ function quizHTML(k){
       <div class="quiz-result" aria-live="polite">Responda a todas as situações para ver o seu resultado.</div>
       <button type="button" class="q-reset">Refazer a parte 1</button>
     </div>
-    <div class="quiz-part" data-match="c2">
+    <div class="quiz-part" data-match="c2" data-unique>
       <div class="label">Parte 2 · Módulo C2</div>
       <h4>Cada norma e o seu ponto principal para a ouvidoria</h4>
-      <p class="quiz-intro">Para cada norma, escolha o ponto principal que ela traz para o trabalho da ouvidoria. Consulte o quadro-síntese do módulo C2 se precisar.</p>
+      <p class="quiz-intro">Associe cada norma ao seu ponto principal para a ouvidoria. Cada ponto principal corresponde a uma única norma. Consulte o quadro-síntese do módulo C2 se precisar. Quando você escolhe uma opção, ela sai da lista das outras normas. Para trocar, volte a opção da norma para “Escolha o ponto principal”.</p>
       <ol class="quiz-list">
         ${MATCH_C2.items.map((it,i)=>`<li class="q m" data-i="${i}">
           <p class="q-t"><b>${it.n}</b><br><span class="q-em">${it.em}</span></p>
@@ -894,6 +890,7 @@ function quizHTML(k){
           <p class="q-fb" hidden></p>
         </li>`).join("")}
       </ol>
+      <p class="u-count act-intro" aria-live="polite">0 de ${MATCH_C2.items.length} normas associadas</p>
       <div class="quiz-actions"><button type="button" class="m-check">Conferir respostas</button><button type="button" class="m-reset">Refazer a parte 2</button></div>
       <div class="quiz-result m-result" aria-live="polite">Escolha uma opção para cada item e clique em Conferir respostas.</div>
     </div>
