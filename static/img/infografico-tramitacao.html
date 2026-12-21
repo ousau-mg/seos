@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como uma manifestação circula no SEOS/MG</title>
+<style>
+/* Mesmo padrão visual da trilha e do site SEOS/MG */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f8f6; --ink:#1c1e21; --muted:#525860; --line:#dadde1;
+  --accent:#149c7f; --accent-ink:#1f6f5c; --accent-soft:#e6f3ef;
+  --fed:#2c5f7c; --mg:#1f6f5c; --seos:#8a5a12; --old:#8a8f96;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121719; --surface:#182024; --surface-2:#1c2629; --ink:#e3e8ea; --muted:#b6c4c9; --line:#2f3d42;
+    --accent:#79b9b4; --accent-ink:#79b9b4; --accent-soft:#17302c; --fed:#8fb8d6; --mg:#79b9b4; --seos:#dba85f; --old:#8f9aa0; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55}
+a{color:var(--accent-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.6rem,3vw,2.1rem)}
+h2{font-size:1.35rem;margin-bottom:6px}
+.eyebrow{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent-ink);margin-bottom:8px}
+.lead{color:var(--muted);max-width:75ch;margin:10px 0 0}
+section{margin-top:40px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+.note{margin-top:14px;background:var(--surface-2);border-radius:10px;padding:14px 16px;font-size:.92rem}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin:3px 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;text-decoration:none;padding:8px 14px;border-radius:6px;background:var(--accent-ink);color:#fff;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+@media (prefers-color-scheme: dark){ .back{color:#121719} }
+.back-bottom{margin-top:32px}
+@media print{ .back{display:none} }
+@media print{ .wrap{padding:0} section{break-inside:avoid-page} a{color:inherit} }
+
+.flowwrap{overflow-x:auto;margin-top:26px;padding-bottom:6px}
+.flow2{position:relative;width:900px;height:880px;margin:0 auto}
+.flow2 .box{position:absolute}
+.wires{position:absolute;left:0;top:0}
+.lb{position:absolute;font-weight:700;font-size:.85rem}.lb.y{color:var(--accent-ink)}.lb.no{color:#b06e0a}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:26px;max-width:900px}
+.box{border:2px solid var(--accent);border-radius:12px;background:var(--surface);padding:14px 16px 14px 58px;position:relative;font-size:1rem;line-height:1.4}
+.box .n{position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent-ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem}
+@media (prefers-color-scheme: dark){ .box .n{color:#121719} }
+.box b{display:block;margin-bottom:2px}
+.box.q{border-color:#d08a1c;background:#fff7e8}
+.box.q .n{background:#b06e0a;color:#fff}
+.box.end{border-color:#8a8f96;background:var(--surface-2)}
+.box.end .n{background:#6b7178;color:#fff}
+.box.done{border-color:var(--accent-ink);background:var(--accent-soft)}
+@media (prefers-color-scheme: dark){ .box.q{background:#2b2312;border-color:#c48a2e} }
+.c{grid-column:1 / span 2;justify-self:center;width:min(520px,100%)}
+.l{grid-column:1}.r{grid-column:2}
+.ar{display:flex;align-items:center;justify-content:center;height:46px;font-weight:700;font-size:.85rem;color:var(--muted);gap:8px}
+.ar i{display:block;width:3px;height:100%;background:var(--accent);position:relative}
+.ar i::after{content:"";position:absolute;left:-6px;bottom:-2px;border:7.5px solid transparent;border-top:10px solid var(--accent);border-bottom:0}
+.ar .y{color:var(--accent-ink)}.ar .no{color:#b06e0a}
+.ar.no i{background:#d08a1c}.ar.no i::after{border-top-color:#d08a1c}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.who div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.who b{display:block;color:var(--accent-ink)}
+@media (max-width:640px){ .flow{grid-template-columns:1fr} .l,.r,.c{grid-column:1;width:100%} .sp{display:none} }
+@media print{ .flow{max-width:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../index.html" onclick="return voltar(event)">← Voltar à trilha</a>
+  <div class="eyebrow">Trilha de Aprendizagem SEOS/MG · Núcleo comum · Módulo C3</div>
+  <h1>Como uma manifestação circula no SEOS/MG</h1>
+  <p class="lead">Como o SEOS/MG trabalha em rede, nem sempre é simples saber para onde vai uma manifestação. Este é o caminho, resumido, de uma manifestação registrada em qualquer ouvidoria do SUS que integra o sistema.</p>
+
+  <div class="flowwrap"><div class="flow2" role="img" aria-label="Fluxograma da tramitação das manifestações no SEOS/MG"><svg class="wires" width="900" height="870" aria-hidden="true"><defs>
+<marker id="mg" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5"><path d="M0 0L10 0L5 9z" fill="#149c7f"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5"><path d="M0 0L10 0L5 9z" fill="#d08a1c"/></marker></defs>
+<line x1="450" y1="80" x2="450" y2="118" stroke="#149c7f" stroke-width="3" marker-end="url(#mg)"/><line x1="270" y1="224" x2="270" y2="418" stroke="#149c7f" stroke-width="3" marker-end="url(#mg)"/><line x1="640" y1="224" x2="640" y2="260" stroke="#d08a1c" stroke-width="3" marker-end="url(#mo)"/><line x1="640" y1="362" x2="640" y2="418" stroke="#149c7f" stroke-width="3" marker-end="url(#mg)"/><line x1="270" y1="524" x2="270" y2="578" stroke="#149c7f" stroke-width="3" marker-end="url(#mg)"/><line x1="640" y1="524" x2="640" y2="578" stroke="#d08a1c" stroke-width="3" marker-end="url(#mo)"/><line x1="215" y1="684" x2="215" y2="738" stroke="#149c7f" stroke-width="3" marker-end="url(#mg)"/></svg><div class="box " style="left:200px;top:0px;width:500px;min-height:80px"><span class="n">1</span><b>Registro</b>A pessoa registra uma manifestação em uma ouvidoria do SUS.</div><div class="box q" style="left:200px;top:120px;width:500px;min-height:104px"><span class="n">2</span><b>A matéria é da nossa competência?</b>A ouvidoria em que a manifestação foi registrada analisa se o assunto é de sua competência.</div><div class="box " style="left:470px;top:262px;width:430px;min-height:100px"><span class="n">2a</span><b>Encaminhamento</b>A manifestação é encaminhada para a ouvidoria do SUS competente.</div><div class="box q" style="left:200px;top:420px;width:500px;min-height:104px"><span class="n">3</span><b>A manifestação tem plausibilidade?</b>A ouvidoria competente analisa se o relato traz os elementos mínimos para ser apurado.</div><div class="box " style="left:0px;top:580px;width:430px;min-height:104px"><span class="n">4</span><b>Ponto de resposta</b>A manifestação é encaminhada ao ponto de resposta, que emite a resposta.</div><div class="box end" style="left:470px;top:580px;width:430px;min-height:120px"><span class="n">3a</span><b>Encerramento com orientação</b>A manifestação é encerrada, com orientações sobre as informações que faltaram no relato inicial.</div><div class="box done" style="left:0px;top:740px;width:430px;min-height:130px"><span class="n">5</span><b>Conclusão</b>Depois que o ponto de resposta insere a resposta no sistema, a ouvidoria conclui a manifestação e envia a resposta à pessoa.</div><span class="lb y" style="left:200px;top:300px">Se sim</span><span class="lb no" style="left:652px;top:232px">Se não</span><span class="lb y" style="left:200px;top:540px">Se sim</span><span class="lb no" style="left:652px;top:540px">Se não</span></div></div>
+
+  <section>
+    <h2>Quem atua em cada etapa</h2>
+    <div class="who">
+      <div><b>Ouvidoria que recebe</b>Registra, analisa a competência e, se for o caso, encaminha. No OuvidorSUS: ouvidor, técnico ou atendente.</div>
+      <div><b>Ouvidoria competente</b>Analisa a plausibilidade, envia ao ponto de resposta e conclui. No OuvidorSUS: ouvidor ou técnico.</div>
+      <div><b>Ponto de resposta</b>Setor ou serviço que apura e responde dentro do sistema. No OuvidorSUS: ponto focal.</div>
+    </div>
+    <p class="note">Se a pessoa não ficar satisfeita com a resposta de uma ouvidoria do SEOS/MG, a Ouvidoria de Saúde da OGE/MG é a instância de recurso.</p>
+  </section>
+
+  <section>
+    <ul class="sources">
+      <li>Fonte: Cartilha SEOS/MG (OGE/SES-MG), seção 5, “A tramitação das manifestações”, p. 15.</li>
+      <li>Perfis do OuvidorSUS e atribuições da OGE/MG: Cartilha SEOS/MG, pp. 10–11 (Resolução Conjunta SES/OGE nº 215/2017, art. 10).</li>
+    </ul>
+  </section>
+  <div class="back-bottom"><a class="back" href="../index.html" onclick="return voltar(event)">← Voltar à trilha</a></div>
+</main>
+<script>
+/* No site SEOS/MG volta para a página das trilhas; na prévia, para o índice da trilha. Se o quadro abriu em nova aba, fecha a aba. */
+function voltar(ev){
+  try{ if(window.opener && !window.opener.closed){ window.close(); if(window.closed) return false; } }catch(e){}
+  if(location.hostname.endsWith("github.io")){ ev.preventDefault(); location.href="/seos/Trilhas"; return false; }
+  return true;
+}
+</script>
+</body>
+</html>
