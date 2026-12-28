@@ -11,24 +11,19 @@ const ATALHOS_SECOES = [
     link: '/seos/docs/SEOS/Normas_Diretrizes',
   },
   {
-    titulo: 'Criando uma Ouvidoria',
-    icone: 'mdi:map-add',
-    link: '/seos/docs/SEOS/cartilhas',
-  },
-  {
     titulo: 'Painéis e relatórios',
     icone: 'arcticons:microsoft-power-bi',
     link: '/seos/docs/SEOS/Paineis#secao-bi',
   },
   {
-    titulo:"Agenda",
-    icone:"mdi:calendar-month-outline",
-    link:"/seos/docs/Agenda",
+    titulo: 'Agenda',
+    icone: 'mdi:calendar-month-outline',
+    link: '/seos/docs/Agenda',
   },
   {
-    titulo:"Lista de Ouvidorias",
-    icone:"mdi:format-list-bulleted",
-    link:"/seos/docs/Lista_Ouvidorias",
+    titulo: 'Lista de Ouvidorias',
+    icone: 'mdi:format-list-bulleted',
+    link: '/seos/docs/Lista_Ouvidorias',
   },
   {
     titulo: 'Modelos de texto',
@@ -40,14 +35,6 @@ const ATALHOS_SECOES = [
     icone: 'cuida:headset-outline',
     link: '/seos/docs/Canais_Atendimento',
   },
-  {
-    titulo: 'Trilhas de aprendizagem',
-    icone: 'pinhead:treasure-map',
-    link: '/seos/Trilhas',
-  },
-  
-
-  
 ];
 
 export default function Root({ children }) {
@@ -60,6 +47,34 @@ export default function Root({ children }) {
     const containersMontados = new WeakSet();
     let rafId = null;
     let timerPosTransicao = null;
+
+    const normalizarRota = (url) => {
+      const semHash = String(url || '').split('#')[0].split('?')[0];
+      return semHash.replace(/\/+$/, '').toLowerCase() || '/';
+    };
+
+    const itemEstaAtivo = (itemLink) => {
+      const atual = normalizarRota(window.location.pathname || pathname);
+      const alvo = normalizarRota(itemLink);
+
+      if (atual === alvo) return true;
+      if (alvo !== '/seos/trilhas' && atual.startsWith(`${alvo}/`)) return true;
+      return false;
+    };
+
+    const atualizarEstadoAtivoIcones = () => {
+      const links = document.querySelectorAll('.seos-item-icone-recolhido');
+      links.forEach((linkEl) => {
+        const href = linkEl.getAttribute('href') || '';
+        const ativo = itemEstaAtivo(href);
+        linkEl.classList.toggle('is-active', ativo);
+        if (ativo) {
+          linkEl.setAttribute('aria-current', 'page');
+        } else {
+          linkEl.removeAttribute('aria-current');
+        }
+      });
+    };
 
     const montarIcone = (container, nomeIcone, tamanho = 18) => {
       if (!container || containersMontados.has(container)) return;
@@ -148,7 +163,10 @@ export default function Root({ children }) {
     };
 
     const garantirPainelIcones = () => {
-      if (document.querySelector('.seos-painel-recolhido')) return;
+      if (document.querySelector('.seos-painel-recolhido')) {
+        atualizarEstadoAtivoIcones();
+        return;
+      }
 
       const painel = document.createElement('aside');
       painel.className = 'seos-painel-recolhido';
@@ -158,11 +176,13 @@ export default function Root({ children }) {
       listaIcones.className = 'seos-lista-icones-recolhido';
 
       ATALHOS_SECOES.forEach((item) => {
+        const ativo = itemEstaAtivo(item.link);
         const linkEl = document.createElement('a');
         linkEl.href = item.link;
         linkEl.title = item.titulo;
         linkEl.setAttribute('aria-label', item.titulo);
-        linkEl.className = 'seos-item-icone-recolhido';
+        linkEl.className = `seos-item-icone-recolhido${ativo ? ' is-active' : ''}`;
+        if (ativo) linkEl.setAttribute('aria-current', 'page');
 
         const mountItem = document.createElement('span');
         mountItem.className = 'seos-icone-mount';
@@ -231,6 +251,7 @@ export default function Root({ children }) {
 
       if (recolhida) {
         garantirPainelIcones();
+        atualizarEstadoAtivoIcones();
       } else {
         removerPainel();
       }

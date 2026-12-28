@@ -70,13 +70,13 @@ export default function Home() {
                     textAlign: 'left',
                   }}
                 >
-                  Apoio Técnico e Formação em Ouvidoria
+                  Bem-vindo ao portal do SEOS/MG
                 </Heading>
 
                 <p
                   style={{
                     fontSize: 'clamp(0.92rem, 1.6vw, 1rem)',
-                    lineHeight: '1.65',
+                    lineHeight: '1.50',
                     color: 'var(--ifm-color-content-secondary)',
                     marginBottom: '1.25rem',
                     textAlign: 'justify',
@@ -94,7 +94,7 @@ export default function Home() {
                     textAlign: 'justify',
                   }}
                 >
-                  Este portal reúne apoio técnico e formação para quem trabalha no SEOS/MG. Selecione uma das áreas abaixo para começar.
+                  Este portal reúne apoio técnico e capacitação para quem trabalha no SEOS/MG. Antes de começar a navegar, recomendamos a leitura dos Termos de Uso. Selecione uma das áreas abaixo para acessar:
                 </p>
               </div>
 
@@ -127,13 +127,6 @@ export default function Home() {
             }}
           >
             <div className="home-cards-grid">
-              <InfoCard
-                iconName="mdi:map-add"
-                title="Criando uma Ouvidoria"
-                description="Materiais de apoio para implementar uma ouvidoria."
-                link="/seos/docs/SEOS/cartilhas"
-                linkText="Acessar"
-              />
               <InfoCard
                 iconName="akar-icons:book"
                 title="Normas e diretrizes"
@@ -181,6 +174,13 @@ export default function Home() {
                 title="Canais e sistemas"
                 description="Sistemas oficiais e canais de atendimento do SEOS/MG."
                 link="/seos/docs/Canais_Atendimento"
+                linkText="Acessar"
+              />
+              <InfoCard
+                iconName="mdi:file-document-outline"
+                title="Termos de uso"
+                description="Condições de acesso, uso dos materiais, privacidade e contato oficial do SEOS/MG."
+                link="/seos/termos"
                 linkText="Acessar"
               />
             </div>
